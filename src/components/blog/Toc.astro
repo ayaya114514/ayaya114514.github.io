@@ -8,10 +8,11 @@ interface Props {
   headings: MarkdownHeading[]
   /** 目录栏顶部显示的标题文字 */
   title?: string
+  showTitle?: boolean
   class?: string
 }
 
-const { headings, title = '本页目录', class: className } = Astro.props
+const { headings, title = '本页目录', showTitle = true, class: className } = Astro.props
 
 // 把扁平的 [h2, h3, h3, h2, …] 组装成嵌套树：每个 h3 挂到它前面那个 h2 下面。
 const tocTree = generateToc(headings)
@@ -24,17 +25,15 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
 {
   tocTree.length > 0 && (
     <toc-nav class:list={['block text-sm', className]}>
-      <h2 class='mb-3 text-sm font-semibold text-foreground'>{title}</h2>
+      {showTitle && <h2 class='mb-3 text-sm font-semibold text-foreground'>{title}</h2>}
 
-      {/* <ul> 的 border-l 是贯穿整列的浅色竖线；当前项的 <a> 会用主题色左边框
-          盖在这条线上，形成「当前所在标题」的高亮指示。 */}
-      <ul class='flex flex-col border-l border-muted-foreground/20'>
+      <ul class='flex flex-col gap-y-0.5'>
         {tocTree.map((h) => (
           <li>
             <a
               href={`#${h.slug}`}
               data-toc-anchor={h.slug}
-              class='toc-link block py-1 pe-2 ps-4 text-muted-foreground'
+              class='toc-link block py-1 pe-2 ps-3 text-muted-foreground'
             >
               {cleanText(h.text)}
             </a>
@@ -45,7 +44,7 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
                     <a
                       href={`#${sub.slug}`}
                       data-toc-anchor={sub.slug}
-                      class='toc-link block py-1 pe-2 ps-8 text-xs text-muted-foreground'
+                      class='toc-link block py-1 pe-2 ps-7 text-xs text-muted-foreground'
                     >
                       {cleanText(sub.text)}
                     </a>
@@ -77,6 +76,8 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
         .filter((e): e is { link: HTMLAnchorElement; heading: HTMLElement } => e !== null)
       if (entries.length === 0) return
 
+      const disclosure = this.closest('details')
+      const sidebar = this.closest('aside')
       // 尊重系统「减少动态效果」设置：这类用户跳转时不做平滑滚动动画。
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -84,7 +85,13 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
       // 会自动给 sticky 顶栏让出空间，这里无需再手动计算偏移量。
       for (const { link, heading } of entries) {
         link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()
+          if (disclosure) {
+            disclosure.open = false
+            heading.tabIndex = -1
+            heading.focus({ preventScroll: true })
+          }
           history.pushState(null, '', `#${heading.id}`)
           heading.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
         })
@@ -95,15 +102,23 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
       const setActive = (link: HTMLAnchorElement) => {
         if (link === activeLink) return
         activeLink?.classList.remove('toc-active')
+        activeLink?.removeAttribute('aria-current')
         link.classList.add('toc-active')
+        link.setAttribute('aria-current', 'location')
         activeLink = link
-        // 目录很长（如论文速读 20+ 条）、内部出现滚动条时，让当前项保持可见。
-        link.scrollIntoView({ block: 'nearest' })
+        // 只滚动桌面目录栏，避免滚动正文或折叠目录所在的页面。
+        if (sidebar) {
+          const bounds = sidebar.getBoundingClientRect()
+          const item = link.getBoundingClientRect()
+          if (item.top < bounds.top) sidebar.scrollTop += item.top - bounds.top
+          else if (item.bottom > bounds.bottom) sidebar.scrollTop += item.bottom - bounds.bottom
+        }
       }
 
       // 判定「当前阅读位置」：判定线设在视口顶端往下 1/4 处，取最后一个已经滚过
       // 判定线的标题；若全部都还在判定线下方（停在页面最顶端），则取第一个。
       const updateActive = () => {
+        if (!this.getClientRects().length) return
         const triggerLine = window.innerHeight * 0.25
         let current = entries[0].link
         for (const { link, heading } of entries) {
@@ -128,6 +143,7 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
       }
       window.addEventListener('scroll', onScroll, { passive: true })
       window.addEventListener('resize', onScroll, { passive: true })
+      disclosure?.addEventListener('toggle', updateActive)
       updateActive()
     }
   }
@@ -139,15 +155,12 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
 </script>
 
 <style>
-  /* 每个目录项预留 1px 透明左边框，并用 -1px 外边距把它压在 <ul> 的竖线上：
-     这样高亮当前项时只需把该边框染成主题色，文字不会发生 1px 的水平抖动。 */
   toc-nav .toc-link {
-    border-inline-start: 1px solid transparent;
-    margin-inline-start: -1px;
+    border-radius: 0.75rem;
     line-height: 1.4;
     transition:
       color 0.2s ease,
-      border-color 0.2s ease;
+      background-color 0.2s ease;
     /* 论文标题这类很长的标题，限制为最多两行、超出省略。 */
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -157,10 +170,9 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
   toc-nav .toc-link:hover {
     color: hsl(var(--foreground) / var(--un-text-opacity, 1));
   }
-  /* 当前阅读到的标题：文字提亮 + 左侧竖线染成主题色。 */
   toc-nav .toc-link.toc-active {
     color: hsl(var(--foreground) / var(--un-text-opacity, 1));
-    border-inline-start-color: hsl(var(--primary) / var(--un-text-opacity, 1));
+    background: hsl(var(--muted) / 0.8);
     font-weight: 500;
   }
 </style>

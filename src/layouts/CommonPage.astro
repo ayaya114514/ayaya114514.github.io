@@ -2,30 +2,54 @@
 import type { MarkdownHeading } from 'astro'
 
 import PageLayout from '@/layouts/ContentLayout.astro'
+import LineIcon from '@/components/LineIcon.astro'
 import SectionNav from '@/components/SectionNav.astro'
 
 interface Props {
   title: string
   description?: string
   headings?: MarkdownHeading[]
+  sectionIcons?: Record<string, string>
 }
 
-const { title, description, headings, ...props } = Astro.props
+const { title, description, headings, sectionIcons = {}, ...props } = Astro.props
 const hasCustomSidebar = Astro.slots.has('sidebar')
-const hasSidebar = hasCustomSidebar || Boolean(headings?.length)
+const sections = hasCustomSidebar ? [] : (headings ?? [])
+const hasSidebar = hasCustomSidebar || sections.length > 0
 ---
 
-<PageLayout meta={{ description, title }} {hasSidebar} {...props}>
+<PageLayout
+  meta={{ description, title }}
+  {hasSidebar}
+  compactSectionSpacing={sections.length > 0}
+  {...props}
+>
   {hasCustomSidebar && <slot name='sidebar' slot='sidebar' />}
-  {
-    !hasCustomSidebar && headings && headings.length > 0 && (
-      <SectionNav {title} {headings} slot='sidebar' />
-    )
-  }
+  {sections.length > 0 && <SectionNav {title} headings={sections} {sectionIcons} slot='sidebar' />}
 
   <Fragment slot='header'>
     <h1 class='text-2xl font-medium sm:mb-2 sm:text-3xl'>{title}</h1>
   </Fragment>
+
+  {
+    sections.length > 0 && (
+      <nav
+        slot='section-shortcuts'
+        class='mt-2 flex flex-wrap gap-1.5 lg:hidden'
+        aria-label='本页栏目'
+      >
+        {sections.map(({ slug, text }) => (
+          <a
+            class='inline-flex items-center gap-1.5 rounded-full bg-card/80 px-2.5 py-1 text-xs leading-5 text-muted-foreground hover:bg-muted'
+            href={`#${slug}`}
+          >
+            {sectionIcons[slug] && <LineIcon class='size-3.5 shrink-0' path={sectionIcons[slug]} />}
+            {text}
+          </a>
+        ))}
+      </nav>
+    )
+  }
 
   <slot />
 

@@ -3,9 +3,14 @@ import { Image } from 'astro:assets'
 
 import { Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import HomeMedia from '@/components/home/HomeMedia.astro'
+import HomeNotes from '@/components/home/HomeNotes.astro'
 import IpPureCard from '@/components/home/IpPureCard.astro'
 import Section from '@/components/home/Section.astro'
+import ToolCard from '@/components/ToolCard.astro'
 import config from '@/site-config'
+
+import { ayayaJp, ayayaJpInput } from '../data/tools'
 
 const imagePath = config.logo.src
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -20,11 +25,11 @@ if (!images[imagePath])
 <PageLayout meta={{ description: config.description, title: '首页' }} showSidebar={false}>
   <main class='flex w-full flex-col items-center'>
     {/* Hero */}
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+    <section class='animate mb-5 flex flex-col items-center gap-y-7' id='content-header'>
       <Image
         src={images[imagePath]()}
         alt={config.logo.alt || 'Profile'}
-        class='h-28 w-auto rounded-full border p-1'
+        class='h-28 w-auto rounded-full'
         loading='eager'
         fetchpriority='high'
       />
@@ -137,25 +142,149 @@ if (!images[imagePath])
       </div>
     </section>
 
-    <div id='content' class='animate flex flex-col gap-y-10 w-full md:w-11/12 xl:w-full max-w-5xl'>
-      {/* Profile */}
-      <Section title='个人简介'>
-        <p class='text-muted-foreground leading-relaxed'>
-          中国的大学在读。主修软件工程。目前对VPS与网络代理、LLM与AI Agent、计算生物学等领域感兴趣
-        </p>
-      </Section>
-
+    <div
+      id='content'
+      class='home-sections animate flex flex-col w-full md:w-11/12 xl:w-full max-w-5xl'
+    >
       {/* Contact */}
       <Section title='联络先'>
         <div
-          class='inline-flex w-fit items-center gap-x-2 rounded-lg border bg-background/60 px-3 py-2 text-sm shadow-sm select-all'
+          class='card-surface inline-flex w-fit max-w-full items-center gap-x-2 rounded-xl px-3 py-2 text-sm text-foreground select-all'
         >
-          <Icon name='email' class='size-4' />
-          anyangyang2022_at_gmail.com
+          <Icon name='email' class='size-4 shrink-0 text-muted-foreground' />
+          <span class='min-w-0 break-words'>anyangyang2022_at_gmail.com</span>
         </div>
       </Section>
 
       <IpPureCard />
+
+      <div class='home-content pb-14'>
+        <figure class='m-0'>
+          <img
+            class='desk-photo'
+            src='/images/desksetup/thumbs/setup4.webp'
+            alt='夜间桌搭实拍，显示器和两台笔记本电脑围着键盘，暖光照亮桌面'
+            width='1200'
+            height='1600'
+            loading='lazy'
+            decoding='async'
+          />
+          <figcaption class='desk-caption text-on-wallpaper'>
+            <div class='min-w-0'>
+              <p class='text-xs text-muted-foreground'>
+                <time datetime='2025-11-30'>2025-11-30</time> · 桌搭实拍
+              </p>
+              <p class='mt-1 text-sm font-medium leading-6 text-foreground sm:text-base'>
+                回忆了许多过去、似乎理清了目前处境。
+              </p>
+            </div>
+            <a
+              href='/desksetup/#timeline'
+              class='shrink-0 text-sm text-primary hover:underline'
+              data-astro-prefetch='false'
+            >
+              桌搭时间线 <span aria-hidden='true'>→</span>
+            </a>
+          </figcaption>
+        </figure>
+        <div id='home-notes' class='home-overview'>
+          <section aria-labelledby='home-tools-heading'>
+            <h2 id='home-tools-heading' class='mb-4 text-2xl font-semibold sm:text-[1.7rem]'>
+              网站
+            </h2>
+            <div class='home-tool-grid grid max-w-lg grid-cols-2 gap-3'>
+              <ToolCard tool={ayayaJp} />
+              <ToolCard tool={ayayaJpInput} />
+            </div>
+          </section>
+          <HomeNotes />
+        </div>
+        <HomeMedia />
+      </div>
     </div>
   </main>
 </PageLayout>
+
+<style>
+  .home-sections {
+    --home-divider: hsl(var(--foreground) / 0.18);
+    --home-section-half-gap: clamp(1.125rem, 3vw, 1.5rem);
+  }
+
+  .home-sections,
+  .home-content,
+  .home-overview {
+    row-gap: var(--home-section-half-gap);
+  }
+
+  .home-sections,
+  .home-sections > :global(section ~ section),
+  .home-content,
+  .home-content > :global(* + *),
+  .home-overview > :global(section + section) {
+    padding-block-start: var(--home-section-half-gap);
+    border-block-start: 1px solid var(--home-divider);
+  }
+
+  .desk-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 54%;
+    border-radius: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  @media (min-width: 640px) {
+    .desk-photo {
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  .desk-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0.25rem 0;
+  }
+
+  .home-content {
+    display: grid;
+  }
+
+  .home-overview {
+    display: grid;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .home-tool-grid {
+    container: home-tools / inline-size;
+  }
+
+  @media (min-width: 860px) {
+    .home-overview {
+      --home-overview-column-gap: clamp(2rem, 4vw, 3.5rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--home-overview-column-gap);
+    }
+
+    .home-overview > :global(section + section) {
+      position: relative;
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+
+    .home-overview > :global(section + section)::before {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--home-overview-column-gap) / -2);
+      width: 1px;
+      background: var(--home-divider);
+      pointer-events: none;
+      content: '';
+    }
+  }
+</style>

@@ -59,12 +59,7 @@ const displayName = (key: string) => groupNameMap[key] ?? key
       groups.map((g) => {
         // 渲染分组下的链接列表，避免根分组与具名分组各写一遍
         const linkList = (
-          <ul
-            class:list={[
-              'flex flex-col gap-y-1',
-              g.key !== BLOG_ROOT_GROUP && 'border-l border-muted-foreground/20 ps-3'
-            ]}
-          >
+          <ul class:list={['flex flex-col gap-y-1', g.key !== BLOG_ROOT_GROUP && 'ps-3']}>
             {g.items.map((p) => {
               const isCurrent = currentId === p.id
               return (

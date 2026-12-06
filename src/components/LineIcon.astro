@@ -1,0 +1,24 @@
+---
+interface Props {
+  path: string
+  accentPath?: string
+  class?: string
+}
+
+const { path, accentPath, class: className } = Astro.props
+---
+
+<svg
+  class={className}
+  viewBox='0 0 24 24'
+  fill='none'
+  stroke='currentColor'
+  stroke-width='1.75'
+  stroke-linecap='round'
+  stroke-linejoin='round'
+  aria-hidden='true'
+  focusable='false'
+>
+  <path d={path}></path>
+  {accentPath && <path d={accentPath} stroke='hsl(var(--primary))' />}
+</svg>

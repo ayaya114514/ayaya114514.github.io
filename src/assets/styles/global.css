@@ -56,10 +56,11 @@ span.katex-display {
 
 /* [Shiki basic] */
 .astro-code {
+  --code-background: hsl(var(--recessed));
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
   border-radius: 0.75rem;
-  background-color: hsl(var(--muted) / var(--un-bg-opacity, 1)) !important;
+  background-color: var(--code-background) !important;
   display: flex;
   flex-direction: column;
 
@@ -86,7 +87,7 @@ span.katex-display {
         bottom: 0;
         content: '';
         display: block;
-        background-color: hsl(var(--muted) / var(--un-bg-opacity, 1));
+        background-color: var(--code-background);
         z-index: 1;
       }
       & .line {
@@ -96,7 +97,7 @@ span.katex-display {
           content: counter(step);
           counter-increment: step;
           color: hsl(var(--muted-foreground) / 0.6);
-          background-color: hsl(var(--muted) / var(--un-bg-opacity, 1));
+          background-color: var(--code-background);
           inset-inline-start: 0;
           justify-content: end;
           display: inline-flex;
@@ -169,7 +170,6 @@ span.katex-display {
       border-radius: 0.25rem;
       color: hsl(var(--muted-foreground) / var(--un-text-opacity, 1));
       background-color: hsl(var(--card) / var(--un-bg-opacity, 1));
-      border: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
     }
     &.copied {
       & .success {
@@ -228,7 +228,6 @@ span.katex-display {
     column-gap: 0.3rem;
     box-sizing: border-box;
     margin: 0;
-    border-top: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
     & .desc::before {
       content: 'Collapse';
     }
@@ -244,7 +243,8 @@ span.katex-display {
     }
     & .collapse-toggle {
       margin: 0.5rem;
-      border: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
+      border-radius: 0.75rem;
+      background: hsl(var(--card));
       & .desc::before {
         content: 'Show all';
       }

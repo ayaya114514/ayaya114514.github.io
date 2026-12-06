@@ -1,34 +1,63 @@
 ---
-import { getBlogCollection } from 'astro-pure/server'
+import type { CollectionEntry } from 'astro:content'
+
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import PageLayout from '@/layouts/CommonPage.astro'
 import BlogGroupNav from '@/components/blog/GroupNav.astro'
 import { blogGroups, getBlogGroupKey } from '@/utils/blog-navigation'
 
 export const prerender = true
 
-const posts = await getBlogCollection()
+const posts = (await getBlogCollection()).filter(
+  (post): post is CollectionEntry<'blog'> => post.collection === 'blog'
+)
 ---
 
 <PageLayout title='笔记' description='按主题浏览学习笔记、论文速读与其他技术记录。'>
   <BlogGroupNav slot='sidebar' />
 
   <section class='not-prose'>
-    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
       {
         blogGroups.map((group) => {
-          const postCount = posts.filter((post) => getBlogGroupKey(post.id) === group.slug).length
+          const groupPosts = posts.filter((post) => getBlogGroupKey(post.id) === group.slug)
+          if (group.slug === 'paper-digest') {
+            sortMDByDate(groupPosts)
+          } else {
+            groupPosts.sort((a, b) => a.id.localeCompare(b.id))
+          }
+          const previewPosts = groupPosts.slice(0, 3)
 
           return (
-            <a
-              href={`/blog/${group.slug}/`}
-              class='group rounded-xl border bg-background/60 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md'
-              data-astro-prefetch
-            >
-              <h2 class='m-0 text-xl font-medium leading-snug group-hover:text-primary'>
-                {group.title}
-              </h2>
-              <p class='mt-6 text-xs text-muted-foreground/80'>{postCount} 篇笔记</p>
-            </a>
+            <article class='interactive-card min-w-0 p-4 sm:p-5'>
+              <div class='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1'>
+                <h2 class='m-0 text-xl font-medium leading-snug'>
+                  <a
+                    href={`/blog/${group.slug}/`}
+                    class='text-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:underline'
+                    data-astro-prefetch
+                  >
+                    {group.title} <span aria-hidden='true'>→</span>
+                  </a>
+                </h2>
+                <p class='m-0 text-xs text-muted-foreground/80'>{groupPosts.length} 篇笔记</p>
+              </div>
+              {previewPosts.length > 0 && (
+                <ul role='list' class='mb-0 mt-3 space-y-0.5 pl-0'>
+                  {previewPosts.map((post) => (
+                    <li>
+                      <a
+                        href={`/blog/${post.id}/`}
+                        class='block break-words py-1 text-sm leading-6 text-primary underline-offset-4 hover:underline focus-visible:underline'
+                        data-astro-prefetch
+                      >
+                        {post.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
           )
         })
       }

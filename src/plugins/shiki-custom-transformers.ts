@@ -60,7 +60,7 @@ export const addTitle = (): ShikiTransformer => {
       const div = h(
         'div',
         {
-          class: 'title text-sm text-muted-foreground px-3 py-1 rounded-lg border'
+          class: 'title text-sm text-muted-foreground px-3 py-1 rounded-lg'
         },
         meta.title.toString()
       )
@@ -93,7 +93,7 @@ export const addCopyButton = (timeout?: number): ShikiTransformer => {
       const button = h(
         'button',
         {
-          class: 'copy text-muted-foreground p-1 box-content border rounded-lg bg-card',
+          class: 'copy text-muted-foreground p-1 box-content rounded-lg bg-card',
           'aria-label': 'Copy code',
           'data-code': this.source,
           onclick: `

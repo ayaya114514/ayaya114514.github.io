@@ -47,25 +47,20 @@ const posts = allPosts
 
 <style>
   .note-catalog {
-    overflow: hidden;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.65rem;
-    background: hsl(var(--background) / 0.46);
+    display: grid;
+    gap: 0.3rem;
   }
 
   .note-row {
     display: block;
+    border-radius: 1rem;
     color: inherit;
     text-decoration: none;
     transition: background-color 150ms ease;
   }
 
-  .note-row + .note-row {
-    border-top: 1px solid hsl(var(--border));
-  }
-
   .note-row:hover {
-    background: hsl(var(--muted) / 0.35);
+    background: hsl(var(--card) / 0.72);
   }
 
   .note-row h2 {

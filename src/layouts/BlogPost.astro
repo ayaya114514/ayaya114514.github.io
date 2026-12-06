@@ -51,6 +51,7 @@ const navigationId = `${id}/`
 // 「核心贡献 / 技术栈 …」这类成组重复的小标题，收进来目录会长到上百条。
 // 标题不足 2 个的笔记（如 00-prelude、纯无标题的笔记）则不渲染目录。
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
+const hasToc = tocHeadings.length > 1
 
 const socialImage = heroImage
   ? typeof heroImage.src === 'string'
@@ -65,6 +66,7 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 <PageLayout
   meta={{ articleDate, modifiedDate, ogImage: socialImage, title }}
   highlightColor={primaryColor}
+  {hasToc}
 >
   <Fragment slot='head'>
     {data.math && <link rel='stylesheet' href={katexStylesheet} />}
@@ -72,9 +74,27 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 
   <BlogDirectory {posts} currentId={id} {currentGroup} slot='sidebar' />
 
-  {tocHeadings.length > 1 && <BlogToc headings={tocHeadings} title='本页目录' slot='toc' />}
+  {hasToc && <BlogToc headings={tocHeadings} slot='toc' />}
 
-  <Hero {data} {remarkPluginFrontmatter} slot='header' />
+  <div
+    slot='header'
+    class:list={['article-hero', { 'article-hero-no-description': !data.description?.trim() }]}
+  >
+    <Hero {data} {remarkPluginFrontmatter} />
+  </div>
+
+  {
+    hasToc && (
+      <details slot='mobile-toc' class='mt-4 rounded-2xl bg-card/80 xl:hidden'>
+        <summary class='cursor-pointer px-4 py-2.5 text-sm font-medium'>本页目录</summary>
+        <BlogToc
+          headings={tocHeadings}
+          showTitle={false}
+          class='max-h-[50vh] overflow-y-auto px-4 pb-3'
+        />
+      </details>
+    )
+  }
 
   <slot />
 
@@ -87,3 +107,13 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 
   <slot name='bottom-sidebar' slot='bottom-sidebar' />
 </PageLayout>
+
+<style>
+  .article-hero > :global(div.border-t) {
+    display: none;
+  }
+
+  .article-hero-no-description :global(div:has(> blockquote > q)) {
+    display: none;
+  }
+</style>

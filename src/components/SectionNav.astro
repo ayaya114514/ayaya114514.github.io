@@ -1,6 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro'
 
+import LineIcon from '@/components/LineIcon.astro'
 import { generateToc } from '@/utils/toc'
 
 interface Props {
@@ -8,10 +9,11 @@ interface Props {
   title: string
   /** 当前页 markdown 的标题列表（CommonPage 调用方传入） */
   headings?: MarkdownHeading[]
+  sectionIcons?: Record<string, string>
   class?: string
 }
 
-const { title, headings = [], class: className } = Astro.props
+const { title, headings = [], sectionIcons = {}, class: className } = Astro.props
 
 // 把扁平 headings 组装成嵌套树。子板块通常是 h2，h3 会作为孙节点缩进展示。
 const tocTree = headings.length ? generateToc(headings) : []
@@ -34,12 +36,15 @@ const tocTree = headings.length ? generateToc(headings) : []
             <a
               href={`#${h.slug}`}
               data-section-anchor={h.slug}
-              class='relative block rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground'
+              class='relative flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground'
             >
+              {sectionIcons[h.slug] && (
+                <LineIcon class='size-4 shrink-0' path={sectionIcons[h.slug]} />
+              )}
               {h.text}
             </a>
             {h.subheadings.length > 0 && (
-              <ul class='ms-1 mt-0.5 flex flex-col gap-y-0.5 border-l border-muted-foreground/15 ps-2'>
+              <ul class='ms-1 mt-0.5 flex flex-col gap-y-0.5 ps-2'>
                 {h.subheadings.map((sub) => (
                   <li>
                     <a

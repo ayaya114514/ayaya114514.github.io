@@ -1,0 +1,415 @@
+---
+import LineIcon from '@/components/LineIcon.astro'
+import { normalizeRoutePath } from '@/utils/blog-navigation'
+
+interface Props {
+  sections: { title: string; link: string; active: boolean; prefetch: string }[]
+}
+
+const { sections } = Astro.props
+const activeIndex = sections.findIndex(({ active }) => active)
+const icons: Record<string, string> = {
+  '/': 'm3 10 9-7 9 7M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 11v-6h4v6',
+  '/tools':
+    'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM3 12h18m-9-9c2.2 2.5 3.5 5.6 3.5 9s-1.3 6.5-3.5 9c-2.2-2.5-3.5-5.6-3.5-9S9.8 5.5 12 3Z',
+  '/blog':
+    'M6 4h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-11h5m-5 4h5',
+  '/lyrics':
+    'M9 18V5l11-2v13M9 8l11-2M9 18a2.5 2 0 1 1-2.5-2.5A2.5 2 0 0 1 9 18Zm11-2a2.5 2 0 1 1-2.5-2.5A2.5 2 0 0 1 20 16Z',
+  '/entertainment': 'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM10 8.5l5 3.5-5 3.5Z',
+  '/desksetup':
+    'M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm8 12v4m-4 0h8'
+}
+---
+
+<nav
+  class='mobile-dock'
+  aria-label='主导航'
+  data-compact-key='blog:mobile-dock-compact-destination'
+  style={`--dock-link-count: ${sections.length}; --dock-position: ${activeIndex}`}
+>
+  {activeIndex >= 0 && <span class='dock-slider' aria-hidden='true' />}
+  {
+    sections.map(({ title, link, active, prefetch }) => (
+      <a
+        class='dock-link'
+        href={link}
+        aria-label={title}
+        aria-current={active ? 'page' : undefined}
+        draggable={active ? false : undefined}
+        data-astro-prefetch={prefetch}
+      >
+        <LineIcon
+          class='size-5 flex-none'
+          path={icons[normalizeRoutePath(link)] ?? icons['/tools']}
+        />
+        <span class='dock-label' aria-hidden='true'>
+          {title}
+        </span>
+      </a>
+    ))
+  }
+</nav>
+
+<script is:inline>
+  {
+    // Apply the incoming size as soon as the Dock is parsed.
+    const dock = document.currentScript.previousElementSibling
+    const key = dock.dataset.compactKey
+    try {
+      const destination = sessionStorage.getItem(key)
+      if (destination !== null) {
+        sessionStorage.removeItem(key)
+        if (destination === location.pathname && matchMedia('(width < 1024px)').matches) {
+          dock.setAttribute('data-compact', '')
+        }
+      }
+    } catch {
+      // Storage can be disabled by the browser.
+    }
+  }
+</script>
+
+<script>
+  function rememberCompactDestination(dock: HTMLElement, link: HTMLAnchorElement) {
+    const key = dock.dataset.compactKey
+    if (!key || !dock.hasAttribute('data-compact') || link.pathname === location.pathname) return
+
+    try {
+      sessionStorage.setItem(key, link.pathname)
+    } catch {
+      // Continue navigation if the browser blocks storage.
+    }
+  }
+
+  function enableDockSlider(dock: HTMLElement) {
+    const links = Array.from(dock.querySelectorAll<HTMLAnchorElement>('.dock-link'))
+    const activeIndex = links.findIndex((link) => link.getAttribute('aria-current') === 'page')
+    const activeLink = links[activeIndex]
+    if (!activeLink || links.length < 2) return
+
+    let press: {
+      pointerId: number
+      x: number
+      y: number
+      time: number
+      step: number
+      dragging: boolean
+    } | null = null
+    let previewIndex = activeIndex
+    let suppressClick = false
+
+    function resetSlider() {
+      press = null
+      dock.removeAttribute('data-dragging')
+      links[previewIndex].removeAttribute('data-drag-preview')
+      previewIndex = activeIndex
+      dock.style.setProperty('--dock-position', String(activeIndex))
+    }
+
+    activeLink.addEventListener('contextmenu', (event) => event.preventDefault())
+
+    activeLink.addEventListener('pointerdown', (event) => {
+      if (press || !event.isPrimary || event.button !== 0) return
+
+      suppressClick = false
+      const step = links[1].getBoundingClientRect().left - links[0].getBoundingClientRect().left
+      if (step <= 0) return
+
+      press = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        time: event.timeStamp,
+        step,
+        dragging: false
+      }
+      activeLink.setPointerCapture(event.pointerId)
+    })
+
+    activeLink.addEventListener('pointermove', (event) => {
+      if (!press || event.pointerId !== press.pointerId) return
+
+      const horizontal = event.clientX - press.x
+      const vertical = event.clientY - press.y
+      if (!press.dragging) {
+        if (Math.abs(horizontal) < 8 || Math.abs(horizontal) < Math.abs(vertical)) return
+
+        press.dragging = true
+        dock.setAttribute('data-dragging', '')
+        links[previewIndex].setAttribute('data-drag-preview', '')
+      }
+
+      const position = Math.max(
+        0,
+        Math.min(links.length - 1, activeIndex + horizontal / press.step)
+      )
+      dock.style.setProperty('--dock-position', String(position))
+
+      const next = Math.round(position)
+      if (next !== previewIndex) {
+        links[previewIndex].removeAttribute('data-drag-preview')
+        previewIndex = next
+        links[previewIndex].setAttribute('data-drag-preview', '')
+      }
+    })
+
+    activeLink.addEventListener('pointerup', (event) => {
+      if (!press || event.pointerId !== press.pointerId) return
+
+      // 防止拖动或长按结束后的 click 再触发原链接。
+      suppressClick = press.dragging || event.timeStamp - press.time >= 350
+      if (press.dragging && previewIndex !== activeIndex) {
+        press = null
+        dock.style.setProperty('--dock-position', String(previewIndex))
+        const destination = links[previewIndex]
+        rememberCompactDestination(dock, destination)
+        window.location.assign(destination.href)
+      } else {
+        resetSlider()
+      }
+    })
+
+    const cancelPointer = (event: PointerEvent) => {
+      if (press?.pointerId === event.pointerId) resetSlider()
+    }
+    activeLink.addEventListener('pointercancel', cancelPointer)
+    activeLink.addEventListener('lostpointercapture', cancelPointer)
+    window.addEventListener('pageshow', resetSlider)
+
+    activeLink.addEventListener('click', (event) => {
+      if (!suppressClick || event.detail === 0) return
+
+      suppressClick = false
+      event.preventDefault()
+    })
+  }
+
+  const dock = document.querySelector<HTMLElement>('.mobile-dock')
+  if (dock) {
+    enableDockSlider(dock)
+    dock.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return
+
+      const link = (event.target as Element).closest<HTMLAnchorElement>('.dock-link')
+      if (link) rememberCompactDestination(dock, link)
+    })
+
+    const mobile = window.matchMedia('(width < 1024px)')
+    const scrollPosition = () => {
+      const end = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      return Math.max(0, Math.min(window.scrollY, end))
+    }
+
+    let previous = scrollPosition()
+    let turningPoint = previous
+    let direction = 0
+    let framePending = false
+
+    function updateDock() {
+      framePending = false
+      if (!dock || !mobile.matches || dock.hasAttribute('data-dragging')) return
+
+      const next = scrollPosition()
+      const nextDirection = Math.sign(next - previous)
+      if (nextDirection && nextDirection !== direction) {
+        turningPoint = previous
+        direction = nextDirection
+      }
+      previous = next
+
+      if (nextDirection < 0 && next <= 24) {
+        dock.removeAttribute('data-compact')
+      } else if (next > 24 && Math.abs(next - turningPoint) >= 18) {
+        dock.toggleAttribute('data-compact', direction > 0)
+      }
+    }
+
+    function resetScrollTracking() {
+      previous = scrollPosition()
+      turningPoint = previous
+      direction = 0
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!mobile.matches || framePending) return
+        framePending = true
+        requestAnimationFrame(updateDock)
+      },
+      { passive: true }
+    )
+    window.addEventListener('pageshow', resetScrollTracking)
+    mobile.addEventListener('change', () => {
+      resetScrollTracking()
+      dock.removeAttribute('data-compact')
+    })
+  }
+</script>
+
+<style>
+  .mobile-dock {
+    --dock-gutter: 0.65rem;
+    --dock-padding: 0.25rem;
+    --dock-gap: 0.125rem;
+    position: fixed;
+    z-index: 40;
+    inset-inline-start: max(var(--dock-gutter), env(safe-area-inset-left, 0px));
+    inset-inline-end: max(var(--dock-gutter), env(safe-area-inset-right, 0px));
+    inset-block-end: var(--dock-bottom);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--dock-gap);
+    height: var(--dock-height);
+    max-width: 26rem;
+    margin-inline: auto;
+    padding: var(--dock-padding);
+    border-radius: 999px;
+    background-color: hsl(var(--recessed) / 0.94);
+    box-shadow: 0 8px 20px rgb(3 5 13 / 0.28);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-dock {
+      background-color: hsl(var(--recessed) / 0.36);
+      -webkit-backdrop-filter: blur(6px) brightness(0.73);
+      backdrop-filter: blur(6px) brightness(0.73);
+    }
+  }
+
+  .dock-slider {
+    position: absolute;
+    inset-block: var(--dock-padding);
+    inset-inline-start: var(--dock-padding);
+    width: calc(
+      (100% - var(--dock-padding) * 2 - var(--dock-gap) * (var(--dock-link-count) - 1)) /
+        var(--dock-link-count)
+    );
+    transform: translateX(calc((100% + var(--dock-gap)) * var(--dock-position)));
+    border-radius: 999px;
+    background-color: hsl(var(--primary) / 0.17);
+    pointer-events: none;
+  }
+
+  .dock-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    min-width: 0;
+    border-radius: 1.55rem;
+    color: hsl(var(--foreground));
+    font-size: 0.6875rem;
+    font-weight: 550;
+    line-height: 1.3;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgb(3 6 14 / 0.64);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dock-link[aria-current='page'] {
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .dock-label {
+    max-height: 1.3em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .mobile-dock:not([data-dragging]) .dock-link:hover {
+      background: rgb(255 255 255 / 0.08);
+    }
+  }
+
+  .dock-link:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: -2px;
+  }
+
+  .dock-link[aria-current='page'],
+  .dock-link[data-drag-preview] {
+    color: hsl(var(--primary));
+  }
+
+  .mobile-dock[data-dragging] .dock-link[aria-current='page'] {
+    cursor: grabbing;
+  }
+
+  .mobile-dock[data-dragging] .dock-link[aria-current='page']:not([data-drag-preview]) {
+    color: hsl(var(--foreground));
+  }
+
+  .mobile-dock[data-compact]:not(:has(:focus-visible)) {
+    --dock-gutter: 1rem;
+    height: 3.25rem;
+    max-width: 19.5rem;
+  }
+
+  .mobile-dock[data-compact]:not(:has(:focus-visible)) .dock-link {
+    gap: 0;
+  }
+
+  .mobile-dock[data-compact]:not(:has(:focus-visible)) .dock-label {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(0.15rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-dock {
+      transition:
+        height 340ms cubic-bezier(0.22, 0.75, 0.2, 1),
+        max-width 340ms cubic-bezier(0.22, 0.75, 0.2, 1),
+        inset-inline-start 340ms cubic-bezier(0.22, 0.75, 0.2, 1),
+        inset-inline-end 340ms cubic-bezier(0.22, 0.75, 0.2, 1);
+    }
+
+    .mobile-dock:not([data-dragging]) .dock-slider {
+      transition: transform 180ms ease-out;
+    }
+
+    .dock-label {
+      transition:
+        max-height 240ms ease,
+        opacity 160ms ease,
+        transform 220ms ease;
+    }
+
+    .dock-link {
+      transition:
+        color 160ms ease,
+        background-color 160ms ease;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .mobile-dock {
+      background-color: hsl(var(--recessed) / 0.96);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-dock {
+      display: none;
+    }
+  }
+</style>

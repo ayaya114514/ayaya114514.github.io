@@ -1,6 +1,6 @@
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import AstroPureIntegration from 'astro-pure'
-import { defineConfig, fontProviders } from 'astro/config'
+import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 
@@ -38,18 +38,6 @@ export default defineConfig({
   output: 'static',
   // 歌曲页改成可读 slug 后，旧的 base36 链接生成静态跳转页，避免已分享的地址失效。
   redirects: getLegacySongRedirects(),
-
-  // [Fonts]
-  fonts: [
-    {
-      provider: fontProviders.fontshare(),
-      name: 'Satoshi',
-      cssVariable: '--font-satoshi',
-      styles: ['normal', 'italic'],
-      weights: [400, 500],
-      subsets: ['latin']
-    }
-  ],
 
   // [Assets]
   image: {

@@ -24,7 +24,7 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
           <h2 id='albums-heading'>专辑</h2>
         </div>
 
-        <div class='catalog-list'>
+        <div class='card-surface catalog-list'>
           {
             artist.albums.map((album) => (
               <section class='catalog-row'>
@@ -62,34 +62,31 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
           <h2 id='singles-heading'>单曲</h2>
         </div>
 
-        <div class='catalog-list'>
-          <section class='catalog-row'>
-            <h3>单曲</h3>
-            <p class='song-links'>
-              {
-                artist.singles.map((song, songIndex) => (
-                  <>
-                    {songIndex > 0 && (
-                      <span class='song-separator' aria-hidden='true'>
-                        ・
-                      </span>
-                    )}
-                    {hasLyrics(song) ? (
-                      <a
-                        href={getSongHref(artist, song)}
-                        class='song-link has-lyrics'
-                        data-astro-prefetch
-                      >
-                        {song}
-                      </a>
-                    ) : (
-                      <span class='song-name'>{song}</span>
-                    )}
-                  </>
-                ))
-              }
-            </p>
-          </section>
+        <div class='card-surface catalog-list'>
+          <p class='song-links'>
+            {
+              artist.singles.map((song, songIndex) => (
+                <>
+                  {songIndex > 0 && (
+                    <span class='song-separator' aria-hidden='true'>
+                      ・
+                    </span>
+                  )}
+                  {hasLyrics(song) ? (
+                    <a
+                      href={getSongHref(artist, song)}
+                      class='song-link has-lyrics'
+                      data-astro-prefetch
+                    >
+                      {song}
+                    </a>
+                  ) : (
+                    <span class='song-name'>{song}</span>
+                  )}
+                </>
+              ))
+            }
+          </p>
         </div>
       </section>
     </div>
@@ -98,10 +95,8 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
 
 <style>
   .catalog {
-    overflow: hidden;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.65rem;
-    background: hsl(var(--background) / 0.46);
+    display: grid;
+    gap: 1.5rem;
   }
 
   .catalog-section {
@@ -109,16 +104,14 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
     grid-template-columns: 7.5rem minmax(0, 1fr);
   }
 
-  .catalog-section + .catalog-section {
-    border-top: 1px solid hsl(var(--border));
+  .catalog-list {
+    border-radius: 1.25rem;
   }
 
   .catalog-kind {
     display: flex;
-    align-items: center;
-    padding: 1rem;
-    border-inline-end: 1px solid hsl(var(--border));
-    background: hsl(var(--muted) / 0.5);
+    align-items: start;
+    padding: 0.95rem 0.5rem;
   }
 
   .catalog-kind h2,
@@ -129,7 +122,7 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
 
   .catalog-kind h2 {
     font-size: 0.95rem;
-    font-weight: 650;
+    font-weight: 600;
     color: hsl(var(--foreground));
   }
 
@@ -139,15 +132,10 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
     align-items: stretch;
   }
 
-  .catalog-row + .catalog-row {
-    border-top: 1px solid hsl(var(--border));
-  }
-
   .catalog-row h3 {
     display: flex;
     align-items: center;
     padding: 0.85rem 1rem;
-    border-inline-end: 1px solid hsl(var(--border));
     font-size: 0.94rem;
     font-weight: 600;
     line-height: 1.55;
@@ -190,9 +178,7 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
     }
 
     .catalog-kind {
-      padding: 0.7rem 0.9rem;
-      border-inline-end: 0;
-      border-bottom: 1px solid hsl(var(--border));
+      padding: 0 0.25rem 0.6rem;
     }
 
     .catalog-row {
@@ -201,13 +187,16 @@ const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
 
     .catalog-row h3 {
       padding: 0.75rem 0.9rem 0.35rem;
-      border-inline-end: 0;
     }
 
     .song-links {
       padding: 0.25rem 0.9rem 0.8rem;
       font-size: 0.91rem;
       line-height: 1.9;
+    }
+
+    .catalog-list > .song-links {
+      padding-block-start: 0.65rem;
     }
   }
 </style>

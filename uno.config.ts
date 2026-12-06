@@ -9,32 +9,30 @@ const fg = 'hsl(var(--foreground) / var(--un-text-opacity, 1))'
 const fgMuted = 'hsl(var(--muted-foreground) / var(--un-text-opacity, 1))'
 const fgBold = 'hsl(var(--bold) / var(--un-text-opacity, 1))'
 const bgMuted = 'hsl(var(--muted) / var(--un-bg-opacity, 1))'
-const border = 'var(--un-default-border-color)'
 const radius = 'var(--radius)'
 
 const typographyConfig: TypographyOptions = {
   colorScheme: {
-    body: fgMuted,
+    body: fg,
     headings: fg,
     // "lead": [600, 400],
     links: fg,
     bold: fgBold,
     counters: 'hsl(var(--muted-foreground) / 0.6)',
     bullets: 'hsl(var(--muted-foreground) / 0.4)',
-    hr: 'hsl(var(--muted-foreground) / 0.4)',
     quotes: fgMuted,
     // 'quote-borders': [200, 700],
     // captions: [500, 400],
     kbd: fg,
     // 'kbd-shadows': [900, "white"],
     code: fg,
-    'pre-code': fgMuted,
+    'pre-code': fgMuted
     // 'pre-bg': [800, 'rgb(0 0 0 / 50%)'],
-    'th-borders': border,
-    'td-borders': border
   },
   cssExtend: {
     // Title
+    'h1,h2,h3,h4': { 'font-weight': '600' },
+    'h1 strong,h2 strong,h3 strong,h4 strong': { 'font-weight': 'inherit' },
     'h2,h3,h4,h5,h6': {
       'scroll-margin-top': '4rem'
     },
@@ -74,7 +72,6 @@ const typographyConfig: TypographyOptions = {
     ...(typographyCustom.inlineCodeBlockStyle === 'modern' && {
       ':not(pre) > code': {
         padding: '0.3em 0.5em',
-        border: `1px solid ${border}`,
         'border-radius': radius,
         'background-color': bgMuted
       },
@@ -89,11 +86,10 @@ const typographyConfig: TypographyOptions = {
     blockquote: {
       position: 'relative',
       overflow: 'hidden',
-      'border-width': '1px',
-      'border-inline-start-color': 'inherit',
+      'border-width': '0',
       'border-radius': `calc(1.5 * ${radius})`,
       'padding-inline': '1.6rem',
-      'box-shadow': `0 5px 0 ${bgMuted}`,
+      'background-color': 'hsl(var(--card) / 0.7)',
       ...(typographyCustom.blockquoteStyle === 'normal' && { 'font-style': 'normal' })
     },
     'blockquote::after': {
@@ -110,10 +106,9 @@ const typographyConfig: TypographyOptions = {
     },
     // Table
     table: { display: 'block', 'font-size': '.875em' },
-    'table tr': { 'border-bottom-width': '1px' },
-    'tbody tr:last-child': { 'border-bottom-width': '0' },
+    'table tr': { 'border-width': '0' },
     'thead th': { 'font-weight': '500', color: fg },
-    'td, th': { border: 'inherit', 'text-align': 'start', padding: '0.57em' },
+    'td, th': { border: '0', 'text-align': 'start', padding: '0.57em' },
     'thead th:first-child,thead th:first-child,tbody td:first-child,tfoot td:first-child': {
       'padding-inline-start': '0'
     },
@@ -122,10 +117,12 @@ const typographyConfig: TypographyOptions = {
     'ol>li, ul>li': { 'padding-inline-start': '.375em' },
     li: { 'margin-top': '.5em', 'margin-bottom': '.5em' },
     // Others
+    hr: { border: '0', 'margin-block': '2.25rem' },
     img: { 'border-radius': radius, margin: '0 auto' },
     kbd: {
-      'border-color': border,
-      'box-shadow': '0 0 0 1px hsl(var(--card) / 1), 0 3px hsl(var(--card) / 1)'
+      border: '0',
+      'background-color': bgMuted,
+      'box-shadow': 'none'
     },
     'sup>a': { 'scroll-margin-top': '4rem' }
   }
@@ -142,6 +139,7 @@ const themeColors = {
     foreground: 'hsl(var(--muted-foreground) / <alpha-value>)'
   },
   card: 'hsl(var(--card) / <alpha-value>)',
+  recessed: 'hsl(var(--recessed) / <alpha-value>)',
 
   // Basic
   border: 'hsl(var(--border) / <alpha-value>)',
@@ -185,7 +183,9 @@ export default defineConfig({
   ],
   rules,
   theme: {
-    colors: themeColors
+    colors: themeColors,
+    fontFamily: { sans: 'var(--font-site-sans)' },
+    fontWeight: { bold: '600' }
   },
   // https://unocss.dev/guide/extracting#limitations
   safelist: [

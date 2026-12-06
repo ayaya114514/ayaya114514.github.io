@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { blogGroups, getBlogGroupKey } from '@/utils/blog-navigation'
+
+const posts = (await getBlogCollection()).filter(
+  (post): post is CollectionEntry<'blog'> => post.collection === 'blog'
+)
+sortMDByDate(posts)
+
+const recentGroupSlugs = ['paper-digest', 'miscellaneous']
+const recentNotes = blogGroups
+  .filter(({ slug }) => recentGroupSlugs.includes(slug))
+  .flatMap(({ slug, title }) => {
+    const post = posts.find((entry) => getBlogGroupKey(entry.id) === slug)
+    return post ? [{ group: title, post }] : []
+  })
+---
+
+{
+  recentNotes.length > 0 && (
+    <section aria-labelledby='recent-heading' class='text-on-wallpaper'>
+      <div class='mb-4 flex flex-wrap items-baseline justify-between gap-2'>
+        <h2 id='recent-heading' class='text-2xl font-semibold sm:text-[1.7rem]'>
+          近期更新
+        </h2>
+        <a class='text-sm text-primary hover:underline' href='/blog/' data-astro-prefetch>
+          全部笔记 <span aria-hidden='true'>→</span>
+        </a>
+      </div>
+      <ul role='list' class='grid gap-1'>
+        {recentNotes.map(({ group, post }) => {
+          const date = (post.data.updatedDate ?? post.data.publishDate).toISOString().slice(0, 10)
+
+          return (
+            <li>
+              <a class='recent-link' href={`/blog/${post.id}/`} data-astro-prefetch>
+                <p class='flex flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground'>
+                  <span>{group}</span>
+                  {!post.data.title.includes(date) && <time datetime={date}>{date}</time>}
+                </p>
+                <h3 class='mt-1.5 break-words text-base font-semibold leading-snug text-foreground'>
+                  {post.data.title}
+                </h3>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .recent-link {
+    display: block;
+    padding: 0.72rem 0.75rem;
+    border-radius: 1rem;
+    transition: background-color 160ms ease;
+  }
+
+  .recent-link:hover {
+    background: hsl(var(--card) / 0.72);
+  }
+
+  .recent-link:focus-visible {
+    outline-offset: 3px;
+  }
+</style>

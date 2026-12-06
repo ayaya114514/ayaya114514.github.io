@@ -11,6 +11,7 @@
   --background: 48 33% 97%;
   --muted: 45 22% 92%;
   --card: 42 18% 88%;
+  --recessed: var(--muted);
 
   /* Basic */
   --border: 40 12% 84%;
@@ -26,21 +27,35 @@
   --muted-foreground: 240 5% 88%;
   /* 暖琥珀色 — 与冷蓝主色形成对比，与正文白色区分，避免和链接 hover 撞色 */
   --bold: 38 95% 75%;
-  /* Background */
-  --background: 240 20.54% 5.2%;
-  --muted: 240 5.9% 13%;
-  --card: 240 3.7% 24.9%;
+  --background: 224 30% 11%;
+  --card: 224 23% 15%;
+  --muted: 224 22% 20%;
+  --recessed: 224 29% 9%;
 
   /* Basic */
-  --border: 240 3.7% 22.9%;
-  --input: 240 3.7% 17.9%;
-  --ring: 240 4.9% 83.9%;
+  --border: 224 18% 29%;
+  --input: 224 22% 17%;
+  --ring: 213 30% 82%;
 }
 :root {
   --un-default-border-color: hsl(var(--border) / 1);
+  --font-site-sans:
+    'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
+
+html {
+  font-family: var(--font-site-sans);
+  font-synthesis-weight: none;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
 html.dark {
   color-scheme: dark;
+  background-color: hsl(var(--background));
 }
 
 /* Global */
@@ -51,24 +66,84 @@ a {
   }
 }
 
-/* Site background gradient */
-body.site-bg {
-  background-color: hsl(var(--background));
-  background-image: linear-gradient(
-    180deg,
-    hsl(210 25% 96%) 0%,
-    hsl(210 22% 93%) 50%,
-    hsl(215 22% 90%) 100%
-  );
-  background-attachment: fixed;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+.site-nav-link {
+  &:hover,
+  &[aria-current='page'] {
+    background-color: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
 }
-html.dark body.site-bg {
-  background-image: linear-gradient(
-    180deg,
-    hsl(210 25% 17%) 0%,
-    hsl(212 25% 12%) 55%,
-    hsl(215 28% 7%) 100%
-  );
+
+.card-surface,
+.interactive-card {
+  --card-tint-opacity: 0.66;
+  --card-hover-tint-opacity: 0.76;
+  background-color: hsl(var(--recessed) / var(--card-tint-opacity));
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card-surface,
+  .interactive-card {
+    --card-tint-opacity: 0.46;
+    --card-hover-tint-opacity: 0.57;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card-surface,
+  .interactive-card {
+    --card-tint-opacity: 0.92;
+    --card-hover-tint-opacity: 0.96;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.interactive-card {
+  border-radius: 1.25rem;
+  color: hsl(var(--muted-foreground));
+  transition: background-color 160ms ease;
+
+  &:hover {
+    background-color: hsl(var(--recessed) / var(--card-hover-tint-opacity));
+    color: hsl(var(--muted-foreground));
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: -2px;
+  }
+}
+
+body.site-bg {
+  isolation: isolate;
+  background-color: hsl(var(--background));
+}
+
+html.dark .text-on-wallpaper {
+  text-shadow:
+    0 1px 2px hsl(var(--recessed) / 0.9),
+    0 0 0.6em hsl(var(--recessed) / 0.55);
+}
+
+/* 插画来源：https://www.entergram.co.jp/higurashihou/origin.html */
+html.dark body.site-bg::before {
+  position: fixed;
+  z-index: -1;
+  /* 给模糊留出视口外边缘，避免页面四周露出接缝。 */
+  inset: -32px;
+  background:
+    linear-gradient(180deg, hsl(var(--background) / 0.68), hsl(var(--background) / 0.78)),
+    url('../higurashi-origin-wallpaper.webp') center 28% / cover no-repeat;
+  filter: blur(clamp(14px, 2vmin, 22px));
+  pointer-events: none;
+  content: '';
+}
+
+@media (orientation: portrait) {
+  html.dark body.site-bg::before {
+    background-position: center;
+  }
 }

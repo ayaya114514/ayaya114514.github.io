@@ -8,6 +8,7 @@ import sakanactionLyrics from './sakanaction-lyrics.json'
 import backNumberLyrics from './back-number-lyrics.json'
 import mrsGreenAppleLyrics from './mrs-green-apple-lyrics.json'
 import aimyonLyrics from './aimyon-lyrics.json'
+import lyricStructures from './lyric-structures.json'
 import lyricTitleTranslations from './lyric-title-translations.json'
 
 export type LyricLine = {
@@ -24,6 +25,27 @@ export type LyricSongDetails = {
     href: string
     linkText: string
   }
+}
+
+export type LyricSectionRole = 'verse' | 'preChorus' | 'chorus' | 'bridge'
+
+export type LyricSectionStart = {
+  // Zero-based index in the song's bilingual lyric lines.
+  line: number
+  role: LyricSectionRole
+  occurrence?: number
+}
+
+type LyricStructure = {
+  source: string
+  audioSource?: string
+  starts: LyricSectionStart[]
+}
+
+const structures = lyricStructures as Record<string, Record<string, LyricStructure>>
+
+export function getLyricSections(artist: string, title: string): LyricSectionStart[] {
+  return structures[artist]?.[title]?.starts ?? []
 }
 
 export type LyricAlbum = {

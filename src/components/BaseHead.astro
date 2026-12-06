@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import config from 'virtual:config'
 
 import type { SiteMeta } from 'astro-pure/types'
@@ -29,14 +28,6 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 <link rel='apple-touch-icon' sizes='180x180' href='/favicon/apple-touch-icon.png' />
 <link rel='manifest' href='/favicon/site.webmanifest' />
 
-{/* Font preloads */}
-<Font cssVariable='--font-satoshi' preload={[{ subset: 'latin', style: 'normal' }]} />
-<style>
-  body {
-    font-family: var(--font-satoshi);
-  }
-</style>
-
 {/* Canonical URL */}
 <link rel='canonical' href={canonicalURL} />
 
@@ -46,7 +37,7 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 <meta content={config.author} name='author' />
 
 {/* Theme Color */}
-<meta content='#0B0B10' name='theme-color' />
+<meta content='#141825' name='theme-color' />
 <meta name='color-scheme' content='dark' />
 
 {/* Open Graph / Facebook */}

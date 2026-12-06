@@ -2,7 +2,15 @@
 import PageLayout from '@/layouts/CommonPage.astro'
 import ArtistNav from '@/components/lyrics/ArtistNav.astro'
 
-import { getArtistLyricSongs, lyricArtists, songSlug, type LyricLine } from '../../../data/lyrics'
+import {
+  getArtistLyricSongs,
+  getLyricSections,
+  lyricArtists,
+  songSlug,
+  type LyricLine,
+  type LyricSectionRole,
+  type LyricSectionStart
+} from '../../../data/lyrics'
 
 type Props = {
   artistSlug: string
@@ -50,12 +58,29 @@ function parseJapanese(value: string): JapaneseSegment[] {
   return segments
 }
 
-function groupStanzas(lyricLines: LyricLine[]): LyricLine[][] {
-  const stanzas: LyricLine[][] = []
+const sectionLabels: Record<LyricSectionRole, { code: string; name: string }> = {
+  verse: { code: 'A', name: '主歌' },
+  preChorus: { code: 'B', name: '预副歌' },
+  chorus: { code: 'C', name: '副歌' },
+  bridge: { code: 'Bridge', name: '桥段' }
+}
 
-  for (const line of lyricLines) {
-    if (stanzas.length === 0 || line.breakBefore) stanzas.push([])
-    stanzas[stanzas.length - 1].push(line)
+function groupStanzas(lyricLines: LyricLine[], starts: LyricSectionStart[]) {
+  const stanzas: { label: string; lines: LyricLine[] }[] = []
+  const byLine = new Map(starts.map((start) => [start.line, start]))
+
+  for (const [index, line] of lyricLines.entries()) {
+    const start = byLine.get(index)
+    if (start) {
+      const { role, occurrence } = start
+      const { code, name } = sectionLabels[role]
+      const number = role === 'bridge' ? '' : (occurrence ?? '')
+      stanzas.push({ label: `${code}${number} · ${name}`, lines: [] })
+    } else if (stanzas.length === 0 || line.breakBefore) {
+      stanzas.push({ label: `第 ${stanzas.length + 1} 段`, lines: [] })
+    }
+
+    stanzas[stanzas.length - 1].lines.push(line)
   }
 
   return stanzas
@@ -72,7 +97,7 @@ const titleTranslation = artist.titleTranslations[songTitle]
 if (!titleTranslation)
   throw new Error(`Missing lyric title translation: ${artistSlug}/${songTitle}`)
 
-const stanzas = groupStanzas(lines)
+const stanzas = groupStanzas(lines, getLyricSections(artistSlug, songTitle))
 const pageTitle = `${songTitle}（${titleTranslation}）`
 ---
 
@@ -92,8 +117,9 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
       <div class='lyric-sheet not-prose'>
         {stanzas.map((stanza) => (
           <section class='lyric-stanza'>
+            <h2 class='lyric-stanza-title'>{stanza.label}</h2>
             <ol class='lyric-lines'>
-              {stanza.map((line) => (
+              {stanza.lines.map((line) => (
                 <li class='lyric-row'>
                   <p lang='ja' class='lyric-japanese'>
                     {parseJapanese(line.japanese).map((segment) =>
@@ -125,34 +151,40 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
   }
 
   .lyric-sheet {
+    --lyric-divider: hsl(var(--foreground) / 0.18);
     width: 100%;
     max-width: 72rem;
     margin: 0;
   }
 
-  .lyric-stanza {
-    position: relative;
-  }
-
-  .lyric-stanza::after {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 50%;
-    width: 1px;
-    background: hsl(var(--border) / 0.6);
-    content: '';
-    pointer-events: none;
-  }
-
   .lyric-stanza + .lyric-stanza {
-    margin-top: clamp(0.9rem, 2vw, 1.25rem);
-    padding-top: clamp(0.9rem, 2vw, 1.25rem);
-    border-top: 1px solid hsl(var(--border) / 0.6);
+    margin-top: clamp(1.3rem, 3vw, 2rem);
+  }
+
+  .lyric-stanza-title {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.55rem, 2vw, 0.9rem);
+    margin: 0 0 clamp(0.9rem, 2vw, 1.25rem);
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .lyric-stanza-title::before,
+  .lyric-stanza-title::after {
+    flex: 1;
+    height: 1px;
+    background: var(--lyric-divider);
+    content: '';
   }
 
   .lyric-lines {
     margin: 0;
     padding: 0;
+    background: linear-gradient(var(--lyric-divider), var(--lyric-divider)) center / 1px 100%
+      no-repeat;
     list-style: none;
   }
 
@@ -177,7 +209,7 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
     padding-inline-end: clamp(1.25rem, 3.5vw, 3rem);
     color: hsl(var(--foreground));
     font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-    font-weight: 480;
+    font-weight: 500;
     line-height: 2.1;
     letter-spacing: 0.012em;
   }
@@ -190,7 +222,7 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
   .lyric-japanese rt {
     color: hsl(var(--foreground) / 0.82);
     font-size: 0.48em;
-    font-weight: 450;
+    font-weight: 400;
     letter-spacing: 0.03em;
   }
 
@@ -204,11 +236,6 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
   }
 
   @media (max-width: 639px) {
-    .lyric-stanza + .lyric-stanza {
-      margin-top: 0.9rem;
-      padding-top: 0.9rem;
-    }
-
     .lyric-row + .lyric-row {
       margin-top: 0.65rem;
     }

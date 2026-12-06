@@ -45,25 +45,15 @@ const showDesktopSidebar = showSidebar && hasSubNav
         try {
           localStorage.setItem('theme', 'dark')
         } catch (e) {}
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0B0B10')
       })()
     </script>
   </head>
 
   <body class='flex justify-center bg-background text-foreground site-bg' {...props}>
-    {
-      highlightColor && (
-        <div
-          id='highlight-gradient'
-          class='pointer-events-none absolute start-0 top-0 z-0 h-screen w-full opacity-25'
-          style={`background-image:linear-gradient(${highlightColor},transparent)`}
-        />
-      )
-    }
     <div id='main-container' class='w-full max-w-[96rem] min-h-[100dvh] flex flex-col'>
       <Header />
       <div class='flex flex-1 min-h-0'>
-        {/* 移动抽屉始终保留全站导航；桌面侧栏只在当前页面提供板块目录时显示。 */}
+        {/* 桌面侧栏只在当前页面提供板块目录时显示。 */}
         <SectionSidebar showDesktop={showDesktopSidebar} {hasSubNav}>
           {hasSubNav && <slot name='nav-sub' slot='nav-sub' />}
         </SectionSidebar>
@@ -100,6 +90,19 @@ const showDesktopSidebar = showSidebar && hasSubNav
         padding-top: env(safe-area-inset-top);
         padding-left: calc(1rem + env(safe-area-inset-left));
         padding-right: calc(1rem + env(safe-area-inset-right));
+      }
+      @media (width < 1024px) {
+        :global(html) {
+          --dock-height: 4rem;
+          --dock-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+          --dock-clearance: calc(var(--dock-height) + var(--dock-bottom) + 1rem);
+          scroll-padding-block-end: var(--dock-clearance);
+        }
+
+        #main-container {
+          padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+          padding-bottom: var(--dock-clearance);
+        }
       }
       @media (min-width: 640px) {
         #main-container {
