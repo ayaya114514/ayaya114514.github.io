@@ -36,8 +36,13 @@ const hasSidebar = hasSidebarProp ?? Astro.slots.has('sidebar')
   {/* 子板块导航：仅在调用方确实传入内容时上抛，避免生成空的 desktop sidebar。 */}
   {hasSidebar && <slot name='sidebar' slot='nav-sub' />}
 
-  <main class:list={['mt-6', hasToc && 'xl:flex xl:items-start xl:gap-x-8']}>
-    <article class='min-w-0 grow'>
+  <main
+    class:list={[
+      'mt-6 lg:mt-0',
+      hasToc && 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start xl:gap-x-8'
+    ]}
+  >
+    <article class:list={['min-w-0', meta.articleDate && 'reading-column']}>
       {/* Content header */}
       <div id='content-header' class='animate'>
         <slot name='header' />
@@ -50,7 +55,7 @@ const hasSidebar = hasSidebarProp ?? Astro.slots.has('sidebar')
       <div
         id='content'
         class={cn(
-          'max-w-none animate flow-root md:min-w-[45ch] overflow-x-clip',
+          'max-w-none animate flow-root overflow-x-clip',
           compactSectionSpacing ? 'mt-4 sm:mt-8' : 'mt-8',
           meta.articleDate && 'text-on-wallpaper',
           integ.typography.class
@@ -66,7 +71,7 @@ const hasSidebar = hasSidebarProp ?? Astro.slots.has('sidebar')
       hasToc && (
         <aside
           aria-label='本页目录'
-          class='animate sticky top-24 hidden max-h-[calc(100vh-7rem)] w-60 shrink-0 self-start overflow-y-auto xl:block'
+          class='page-toc animate sticky hidden self-start overflow-y-auto xl:block'
         >
           <slot name='toc' />
         </aside>
@@ -82,3 +87,17 @@ const hasSidebar = hasSidebarProp ?? Astro.slots.has('sidebar')
     <slot name='bottom-sidebar' />
   </div>
 </PageLayout>
+
+<style>
+  .reading-column {
+    inline-size: 100%;
+    max-inline-size: 62rem;
+    margin-inline: auto;
+  }
+
+  .page-toc {
+    inset-block-start: var(--page-top);
+    inline-size: clamp(11rem, 14vw, 15rem);
+    max-block-size: calc(100dvh - var(--page-top) - var(--dock-clearance));
+  }
+</style>

@@ -85,7 +85,7 @@ const sectionIcons = {
       ytSubs.items.length === 0 ? (
         <p class='text-sm text-muted-foreground'>还没有数据。</p>
       ) : (
-        <div class='not-prose grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+        <div class='entertainment-grid not-prose grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4'>
           {ytSubs.items.map((c) => (
             <a
               href={c.url}
@@ -135,7 +135,7 @@ const sectionIcons = {
         {payload.items.length === 0 ? (
           <p class='text-sm text-muted-foreground'>还没有数据。</p>
         ) : (
-          <div class='not-prose grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+          <div class='entertainment-grid not-prose grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4'>
             {payload.items.map((it) => (
               <a
                 href={it.url ?? '#'}
@@ -189,3 +189,11 @@ const sectionIcons = {
     ))
   }
 </PageLayout>
+
+<style>
+  @media (min-width: 1024px) {
+    .entertainment-grid {
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    }
+  }
+</style>

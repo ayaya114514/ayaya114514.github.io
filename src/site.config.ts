@@ -28,7 +28,7 @@ export const theme: ThemeUserConfig = {
   head: [],
   customCss: [],
 
-  /** 顶部导航 */
+  /** 主导航 */
   header: {
     menu: [
       { title: '首页', link: '/' },

@@ -66,14 +66,6 @@ a {
   }
 }
 
-.site-nav-link {
-  &:hover,
-  &[aria-current='page'] {
-    background-color: hsl(var(--muted));
-    color: hsl(var(--foreground));
-  }
-}
-
 .card-surface,
 .interactive-card {
   --card-tint-opacity: 0.66;

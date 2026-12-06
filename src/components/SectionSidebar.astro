@@ -10,10 +10,19 @@ const { showDesktop = true, hasSubNav = Astro.slots.has('nav-sub') } = Astro.pro
 {
   showDesktop && hasSubNav && (
     <aside
-      class='sticky top-32 mt-12 hidden max-h-[calc(100vh-10rem)] w-56 shrink-0 self-start overflow-y-auto pt-4 me-8 lg:block'
+      class='section-sidebar sticky hidden shrink-0 self-start overflow-y-auto lg:block'
       aria-label='当前板块目录'
     >
       <slot name='nav-sub' />
     </aside>
   )
 }
+
+<style>
+  .section-sidebar {
+    inset-block-start: var(--page-top);
+    max-block-size: calc(100dvh - var(--page-top) - var(--dock-clearance));
+    inline-size: clamp(10rem, 15vw, 15rem);
+    margin-inline-end: clamp(1.25rem, 2.2vw, 2.5rem);
+  }
+</style>

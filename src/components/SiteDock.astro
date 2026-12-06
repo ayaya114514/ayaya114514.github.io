@@ -1,12 +1,15 @@
 ---
 import LineIcon from '@/components/LineIcon.astro'
-import { normalizeRoutePath } from '@/utils/blog-navigation'
+import { isSectionActive, normalizeRoutePath } from '@/utils/blog-navigation'
+import config from '@/site-config'
 
-interface Props {
-  sections: { title: string; link: string; active: boolean; prefetch: string }[]
-}
-
-const { sections } = Astro.props
+const currentPath = normalizeRoutePath(Astro.url.pathname)
+const sectionsWithoutPrefetch = new Set(['/entertainment', '/desksetup'])
+const sections = (config.header.menu ?? []).map((section) => ({
+  ...section,
+  active: isSectionActive(currentPath, section.link),
+  prefetch: sectionsWithoutPrefetch.has(normalizeRoutePath(section.link)) ? 'false' : ''
+}))
 const activeIndex = sections.findIndex(({ active }) => active)
 const icons: Record<string, string> = {
   '/': 'm3 10 9-7 9 7M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 11v-6h4v6',
@@ -23,7 +26,7 @@ const icons: Record<string, string> = {
 ---
 
 <nav
-  class='mobile-dock'
+  class='site-dock'
   aria-label='主导航'
   data-compact-key='blog:mobile-dock-compact-destination'
   style={`--dock-link-count: ${sections.length}; --dock-position: ${activeIndex}`}
@@ -60,7 +63,7 @@ const icons: Record<string, string> = {
       const destination = sessionStorage.getItem(key)
       if (destination !== null) {
         sessionStorage.removeItem(key)
-        if (destination === location.pathname && matchMedia('(width < 1024px)').matches) {
+        if (destination === location.pathname) {
           dock.setAttribute('data-compact', '')
         }
       }
@@ -107,10 +110,24 @@ const icons: Record<string, string> = {
       dock.style.setProperty('--dock-position', String(activeIndex))
     }
 
-    activeLink.addEventListener('contextmenu', (event) => event.preventDefault())
+    activeLink.addEventListener('contextmenu', (event) => {
+      if (event.pointerType === 'touch' || (!event.pointerType && event.button === 0)) {
+        event.preventDefault()
+      }
+    })
 
     activeLink.addEventListener('pointerdown', (event) => {
-      if (press || !event.isPrimary || event.button !== 0) return
+      if (
+        press ||
+        !event.isPrimary ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return
+      }
 
       suppressClick = false
       const step = links[1].getBoundingClientRect().left - links[0].getBoundingClientRect().left
@@ -127,7 +144,7 @@ const icons: Record<string, string> = {
       activeLink.setPointerCapture(event.pointerId)
     })
 
-    activeLink.addEventListener('pointermove', (event) => {
+    dock.addEventListener('pointermove', (event) => {
       if (!press || event.pointerId !== press.pointerId) return
 
       const horizontal = event.clientX - press.x
@@ -154,7 +171,7 @@ const icons: Record<string, string> = {
       }
     })
 
-    activeLink.addEventListener('pointerup', (event) => {
+    dock.addEventListener('pointerup', (event) => {
       if (!press || event.pointerId !== press.pointerId) return
 
       // 防止拖动或长按结束后的 click 再触发原链接。
@@ -173,7 +190,7 @@ const icons: Record<string, string> = {
     const cancelPointer = (event: PointerEvent) => {
       if (press?.pointerId === event.pointerId) resetSlider()
     }
-    activeLink.addEventListener('pointercancel', cancelPointer)
+    dock.addEventListener('pointercancel', cancelPointer)
     activeLink.addEventListener('lostpointercapture', cancelPointer)
     window.addEventListener('pageshow', resetSlider)
 
@@ -185,7 +202,7 @@ const icons: Record<string, string> = {
     })
   }
 
-  const dock = document.querySelector<HTMLElement>('.mobile-dock')
+  const dock = document.querySelector<HTMLElement>('.site-dock')
   if (dock) {
     enableDockSlider(dock)
     dock.addEventListener('click', (event) => {
@@ -202,7 +219,6 @@ const icons: Record<string, string> = {
       if (link) rememberCompactDestination(dock, link)
     })
 
-    const mobile = window.matchMedia('(width < 1024px)')
     const scrollPosition = () => {
       const end = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
       return Math.max(0, Math.min(window.scrollY, end))
@@ -215,7 +231,7 @@ const icons: Record<string, string> = {
 
     function updateDock() {
       framePending = false
-      if (!dock || !mobile.matches || dock.hasAttribute('data-dragging')) return
+      if (!dock || dock.hasAttribute('data-dragging')) return
 
       const next = scrollPosition()
       const nextDirection = Math.sign(next - previous)
@@ -241,22 +257,21 @@ const icons: Record<string, string> = {
     window.addEventListener(
       'scroll',
       () => {
-        if (!mobile.matches || framePending) return
+        if (framePending) return
         framePending = true
         requestAnimationFrame(updateDock)
       },
       { passive: true }
     )
     window.addEventListener('pageshow', resetScrollTracking)
-    mobile.addEventListener('change', () => {
-      resetScrollTracking()
-      dock.removeAttribute('data-compact')
-    })
+    window.addEventListener('resize', resetScrollTracking, { passive: true })
   }
 </script>
 
 <style>
-  .mobile-dock {
+  .site-dock {
+    --dock-width: 26rem;
+    --dock-compact-width: 19.5rem;
     --dock-gutter: 0.65rem;
     --dock-padding: 0.25rem;
     --dock-gap: 0.125rem;
@@ -270,7 +285,7 @@ const icons: Record<string, string> = {
     grid-auto-columns: minmax(0, 1fr);
     gap: var(--dock-gap);
     height: var(--dock-height);
-    max-width: 26rem;
+    max-width: var(--dock-width);
     margin-inline: auto;
     padding: var(--dock-padding);
     border-radius: 999px;
@@ -279,7 +294,7 @@ const icons: Record<string, string> = {
   }
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mobile-dock {
+    .site-dock {
       background-color: hsl(var(--recessed) / 0.36);
       -webkit-backdrop-filter: blur(6px) brightness(0.73);
       backdrop-filter: blur(6px) brightness(0.73);
@@ -333,7 +348,7 @@ const icons: Record<string, string> = {
   }
 
   @media (hover: hover) {
-    .mobile-dock:not([data-dragging]) .dock-link:hover {
+    .site-dock:not([data-dragging]) .dock-link:hover {
       background: rgb(255 255 255 / 0.08);
     }
   }
@@ -348,32 +363,32 @@ const icons: Record<string, string> = {
     color: hsl(var(--primary));
   }
 
-  .mobile-dock[data-dragging] .dock-link[aria-current='page'] {
+  .site-dock[data-dragging] .dock-link[aria-current='page'] {
     cursor: grabbing;
   }
 
-  .mobile-dock[data-dragging] .dock-link[aria-current='page']:not([data-drag-preview]) {
+  .site-dock[data-dragging] .dock-link[aria-current='page']:not([data-drag-preview]) {
     color: hsl(var(--foreground));
   }
 
-  .mobile-dock[data-compact]:not(:has(:focus-visible)) {
+  .site-dock[data-compact]:not(:has(:focus-visible)) {
     --dock-gutter: 1rem;
     height: 3.25rem;
-    max-width: 19.5rem;
+    max-width: var(--dock-compact-width);
   }
 
-  .mobile-dock[data-compact]:not(:has(:focus-visible)) .dock-link {
+  .site-dock[data-compact]:not(:has(:focus-visible)) .dock-link {
     gap: 0;
   }
 
-  .mobile-dock[data-compact]:not(:has(:focus-visible)) .dock-label {
+  .site-dock[data-compact]:not(:has(:focus-visible)) .dock-label {
     max-height: 0;
     opacity: 0;
     transform: translateY(0.15rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .mobile-dock {
+    .site-dock {
       transition:
         height 340ms cubic-bezier(0.22, 0.75, 0.2, 1),
         max-width 340ms cubic-bezier(0.22, 0.75, 0.2, 1),
@@ -381,7 +396,7 @@ const icons: Record<string, string> = {
         inset-inline-end 340ms cubic-bezier(0.22, 0.75, 0.2, 1);
     }
 
-    .mobile-dock:not([data-dragging]) .dock-slider {
+    .site-dock:not([data-dragging]) .dock-slider {
       transition: transform 180ms ease-out;
     }
 
@@ -400,7 +415,7 @@ const icons: Record<string, string> = {
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    .mobile-dock {
+    .site-dock {
       background-color: hsl(var(--recessed) / 0.96);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -408,8 +423,14 @@ const icons: Record<string, string> = {
   }
 
   @media (min-width: 1024px) {
-    .mobile-dock {
-      display: none;
+    .site-dock {
+      --dock-width: 33rem;
+      --dock-compact-width: 23rem;
+    }
+
+    .dock-link {
+      font-size: 0.75rem;
+      font-weight: 600;
     }
   }
 </style>

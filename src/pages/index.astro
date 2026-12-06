@@ -142,24 +142,21 @@ if (!images[imagePath])
       </div>
     </section>
 
-    <div
-      id='content'
-      class='home-sections animate flex flex-col w-full md:w-11/12 xl:w-full max-w-5xl'
-    >
-      {/* Contact */}
-      <Section title='联络先'>
-        <div
-          class='card-surface inline-flex w-fit max-w-full items-center gap-x-2 rounded-xl px-3 py-2 text-sm text-foreground select-all'
-        >
-          <Icon name='email' class='size-4 shrink-0 text-muted-foreground' />
-          <span class='min-w-0 break-words'>anyangyang2022_at_gmail.com</span>
+    <div id='content' class='home-sections animate w-full'>
+      <div class='home-feature'>
+        <div class='home-profile'>
+          <Section title='联络先'>
+            <div
+              class='card-surface inline-flex w-fit max-w-full items-center gap-x-2 rounded-xl px-3 py-2 text-sm text-foreground select-all'
+            >
+              <Icon name='email' class='size-4 shrink-0 text-muted-foreground' />
+              <span class='min-w-0 break-words'>anyangyang2022_at_gmail.com</span>
+            </div>
+          </Section>
+          <IpPureCard />
         </div>
-      </Section>
 
-      <IpPureCard />
-
-      <div class='home-content pb-14'>
-        <figure class='m-0'>
+        <figure class='desk-feature m-0'>
           <img
             class='desk-photo'
             src='/images/desksetup/thumbs/setup4.webp'
@@ -187,20 +184,18 @@ if (!images[imagePath])
             </a>
           </figcaption>
         </figure>
-        <div id='home-notes' class='home-overview'>
-          <section aria-labelledby='home-tools-heading'>
-            <h2 id='home-tools-heading' class='mb-4 text-2xl font-semibold sm:text-[1.7rem]'>
-              网站
-            </h2>
-            <div class='home-tool-grid grid max-w-lg grid-cols-2 gap-3'>
-              <ToolCard tool={ayayaJp} />
-              <ToolCard tool={ayayaJpInput} />
-            </div>
-          </section>
-          <HomeNotes />
-        </div>
-        <HomeMedia />
       </div>
+      <div id='home-notes' class='home-overview'>
+        <section aria-labelledby='home-tools-heading'>
+          <h2 id='home-tools-heading' class='mb-4 text-2xl font-semibold sm:text-[1.7rem]'>网站</h2>
+          <div class='home-tool-grid grid grid-cols-2 gap-3'>
+            <ToolCard tool={ayayaJp} />
+            <ToolCard tool={ayayaJpInput} />
+          </div>
+        </section>
+        <HomeNotes />
+      </div>
+      <HomeMedia />
     </div>
   </main>
 </PageLayout>
@@ -212,15 +207,18 @@ if (!images[imagePath])
   }
 
   .home-sections,
-  .home-content,
+  .home-feature,
+  .home-profile,
   .home-overview {
-    row-gap: var(--home-section-half-gap);
+    display: grid;
+    gap: var(--home-section-half-gap);
+    min-width: 0;
   }
 
   .home-sections,
-  .home-sections > :global(section ~ section),
-  .home-content,
-  .home-content > :global(* + *),
+  .home-sections > :global(* + *),
+  .home-feature > * + *,
+  .home-profile > :global(section + section),
   .home-overview > :global(section + section) {
     padding-block-start: var(--home-section-half-gap);
     border-block-start: 1px solid var(--home-divider);
@@ -251,17 +249,13 @@ if (!images[imagePath])
     padding: 0.75rem 0.25rem 0;
   }
 
-  .home-content {
-    display: grid;
-  }
-
   .home-overview {
-    display: grid;
-    scroll-margin-top: 5.5rem;
+    scroll-margin-block-start: var(--page-top);
   }
 
   .home-tool-grid {
     container: home-tools / inline-size;
+    max-inline-size: 32rem;
   }
 
   @media (min-width: 860px) {
@@ -285,6 +279,37 @@ if (!images[imagePath])
       background: var(--home-divider);
       pointer-events: none;
       content: '';
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-feature {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: clamp(1.5rem, 3vw, 3.5rem);
+      align-items: start;
+    }
+
+    .home-profile > :global(section) {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .home-profile > :global(section > div:first-child) {
+      width: auto;
+    }
+
+    .home-feature > .desk-feature {
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+
+    .desk-photo {
+      height: clamp(17rem, 22vw, 28rem);
+      aspect-ratio: auto;
+    }
+
+    .home-overview {
+      grid-template-columns: minmax(20rem, 0.8fr) minmax(0, 1.2fr);
     }
   }
 </style>

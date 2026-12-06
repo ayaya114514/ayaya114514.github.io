@@ -1,8 +1,8 @@
 ---
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
-import Header from '@/components/Header.astro'
 import SectionSidebar from '@/components/SectionSidebar.astro'
+import SiteDock from '@/components/SiteDock.astro'
 import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
@@ -50,8 +50,8 @@ const showDesktopSidebar = showSidebar && hasSubNav
   </head>
 
   <body class='flex justify-center bg-background text-foreground site-bg' {...props}>
-    <div id='main-container' class='w-full max-w-[96rem] min-h-[100dvh] flex flex-col'>
-      <Header />
+    <div id='main-container' class='w-full min-h-[100dvh] flex flex-col'>
+      <SiteDock />
       <div class='flex flex-1 min-h-0'>
         {/* 桌面侧栏只在当前页面提供板块目录时显示。 */}
         <SectionSidebar showDesktop={showDesktopSidebar} {hasSubNav}>
@@ -82,38 +82,31 @@ const showDesktopSidebar = showSidebar && hasSubNav
         ) !important;
       }
 
-      /* Extend safe area for some special screens
-       * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env
-       * https://webkit.org/blog/7929/designing-websites-for-iphone-x/
-       */
-      #main-container {
-        padding-top: env(safe-area-inset-top);
-        padding-left: calc(1rem + env(safe-area-inset-left));
-        padding-right: calc(1rem + env(safe-area-inset-right));
+      :global(html) {
+        --page-gutter: 1rem;
+        --page-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+        --dock-height: 4rem;
+        --dock-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+        --dock-clearance: calc(var(--dock-height) + var(--dock-bottom) + 1rem);
+        scroll-padding-block-end: var(--dock-clearance);
       }
-      @media (width < 1024px) {
-        :global(html) {
-          --dock-height: 4rem;
-          --dock-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
-          --dock-clearance: calc(var(--dock-height) + var(--dock-bottom) + 1rem);
-          scroll-padding-block-end: var(--dock-clearance);
-        }
 
-        #main-container {
-          padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
-          padding-bottom: var(--dock-clearance);
-        }
+      #main-container {
+        padding-block: var(--page-top) var(--dock-clearance);
+        padding-left: calc(var(--page-gutter) + env(safe-area-inset-left, 0px));
+        padding-right: calc(var(--page-gutter) + env(safe-area-inset-right, 0px));
       }
       @media (min-width: 640px) {
-        #main-container {
-          padding-left: calc(1.75rem + env(safe-area-inset-left));
-          padding-right: calc(1.75rem + env(safe-area-inset-right));
+        :global(html) {
+          --page-gutter: 1.75rem;
         }
       }
       @media (min-width: 1024px) {
-        #main-container {
-          padding-left: calc(2.5rem + env(safe-area-inset-left));
-          padding-right: calc(2.5rem + env(safe-area-inset-right));
+        :global(html) {
+          --page-gutter: clamp(1.5rem, 2.2vw, 2.75rem);
+          --page-top: calc(1.75rem + env(safe-area-inset-top, 0px));
+          --dock-height: 4.25rem;
+          --dock-bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
         }
       }
     </style>

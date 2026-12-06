@@ -181,7 +181,7 @@ const sectionIcons = {
   <p class='text-muted-foreground'>共 {entries.length} 条</p>
 
   <div class='not-prose mt-6'>
-    <ol role='list' class='grid gap-x-6 gap-y-8 md:grid-cols-2'>
+    <ol role='list' class='grid gap-x-6 gap-y-8 md:grid-cols-2 2xl:grid-cols-3'>
       {
         rendered.map(({ entry, Content, label }) => (
           <li class='min-w-0'>
@@ -227,7 +227,7 @@ const sectionIcons = {
           />
           {text}
         </h2>
-        <div class='not-prose grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6'>
+        <div class='not-prose grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-8'>
           {items.map((d) => (
             <a
               href={d.link}
