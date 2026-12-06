@@ -3577,6 +3577,59 @@
           "role": "chorus"
         }
       ]
+    },
+    "透明エレジー": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm20132624",
+      "audioSource": "https://piapro.jp/t/tNO-",
+      "starts": [
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 50,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "劇場愛歌": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm25645403",
+      "audioSource": "https://piapro.jp/t/3Xro",
+      "starts": [
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "無人駅": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm26758712",
+      "audioSource": "https://piapro.jp/t/cPoB",
+      "starts": [
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
     }
   },
   "zutomayo": {
@@ -5411,6 +5464,616 @@
           "occurrence": 3
         }
       ]
+    },
+    "蹴っ飛ばした毛布": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "audioSource": "https://www.youtube.com/watch?v=iyCRK5WfFOI",
+      "starts": [
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 38,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "こんなこと騒動": {
+      "source": "https://saluteproject.com/2019/10/09/konnakotosoudou/",
+      "audioSource": "https://www.youtube.com/watch?v=mlA-Z7zSLHU",
+      "starts": [
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 47,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "猫リセット": {
+      "source": "https://rockinon.com/disc/detail/201207.amp",
+      "audioSource": "https://www.youtube.com/watch?v=Sfz5TpCRSiI",
+      "starts": [
+        {
+          "line": 11,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 37,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "JK BOMBER": {
+      "source": "https://songle.jp/songs/www.youtube.com%2Fwatch%3Fv%3Dg3N3czs2U9s",
+      "audioSource": "https://www.youtube.com/watch?v=g3N3czs2U9s",
+      "starts": [
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 37,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "雲丹と栗": {
+      "source": "https://chordtube.net/videos/OtF5VtmhjnQ",
+      "audioSource": "https://www.youtube.com/watch?v=OtF5VtmhjnQ",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 28,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 36,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 39,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 52,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "マリンブルーの庭園": {
+      "source": "https://music-chord.com/songs/%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%96%E3%83%AB%E3%83%BC%E3%81%AE%E5%BA%AD%E5%9C%92-%E3%81%9A%E3%81%A3%E3%81%A8%E7%9C%9F%E5%A4%9C%E4%B8%AD%E3%81%A7%E3%81%84%E3%81%84%E3%81%AE%E3%81%AB/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "グラスとラムレーズン": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "繰り返す収穫": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 18,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 33,
+          "role": "bridge"
+        },
+        {
+          "line": 38,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "はゔぁ": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 2,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 22,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 41,
+          "role": "bridge"
+        },
+        {
+          "line": 47,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ろんりねす": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "audioSource": "https://www.youtube.com/watch?v=h5CpUsC3Xi8",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 20,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 39,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "奥底に眠るルーツ": {
+      "source": "https://www.ufret.jp/song.php?data=80668",
+      "audioSource": "https://www.youtube.com/watch?v=o7jp25p-ZWU",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 32,
+          "role": "bridge"
+        },
+        {
+          "line": 40,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "馴れ合いサーブ": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "audioSource": "https://www.youtube.com/watch?v=LtLtyXWJ7v0",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "bridge"
+        },
+        {
+          "line": 35,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "綺羅キラー (feat. Mori Calliope)": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 28,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 50,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 61,
+          "role": "bridge"
+        },
+        {
+          "line": 67,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "違う曲にしようよ": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 20,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 29,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 41,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 48,
+          "role": "bridge"
+        },
+        {
+          "line": 60,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "Blues in the Closet": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1208.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 18,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "bridge"
+        },
+        {
+          "line": 37,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "またね幻": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5264",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 21,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "bridge"
+        }
+      ]
+    },
+    "夜中のキスミ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5499",
+      "starts": [
+        {
+          "line": 3,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 38,
+          "role": "bridge"
+        }
+      ]
+    },
+    "またね幻 (Live in Studio_80光年先の君へ)": {
+      "source": "https://w.atwiki.jp/saikouon_dokoda/pages/1080.html",
+      "audioSource": "https://www.youtube.com/watch?v=KAEsw7we-Ow",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 21,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "bridge"
+        }
+      ]
+    },
+    "クリームで会いにいけますか (Disco Re-Edit)": {
+      "source": "https://note.com/7238_pmd/n/nd699284d91c4",
+      "audioSource": "https://www.youtube.com/watch?v=i75TfcnSrt8",
+      "starts": [
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 46,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
     }
   },
   "orangestar": {
@@ -5851,6 +6514,158 @@
           "line": 27,
           "role": "chorus",
           "occurrence": 2
+        }
+      ]
+    },
+    "CITRUS": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm25950409",
+      "audioSource": "https://ano2mr.nobody.jp/sparebeat/citrus/citrus.html",
+      "starts": [
+        {
+          "line": 21,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 43,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "シンクロナイザー": {
+      "source": "https://www.ufret.jp/song.php?data=65286",
+      "audioSource": "https://www.youtube.com/watch?v=gCxvFRuk4Xg",
+      "starts": [
+        {
+          "line": 16,
+          "role": "chorus"
+        },
+        {
+          "line": 23,
+          "role": "chorus"
+        }
+      ]
+    },
+    "残灯花火": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm26786912",
+      "audioSource": "https://www.nicovideo.jp/watch/sm26786912",
+      "starts": [
+        {
+          "line": 9,
+          "role": "chorus"
+        }
+      ]
+    },
+    "キミノヨゾラ哨戒班": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm26969103",
+      "audioSource": "https://www.nicovideo.jp/watch/sm26969103",
+      "starts": [
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
+    },
+    "時ノ雨、最終戦争": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm27833019",
+      "audioSource": "https://www.nicovideo.jp/watch/sm27833019",
+      "starts": [
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 37,
+          "role": "chorus"
+        }
+      ]
+    },
+    "Uz": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm36906240",
+      "audioSource": "https://www.nicovideo.jp/watch/sm36906240",
+      "starts": [
+        {
+          "line": 5,
+          "role": "chorus"
+        },
+        {
+          "line": 29,
+          "role": "chorus"
+        }
+      ]
+    },
+    "濫觴生命": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm27042325",
+      "audioSource": "https://www.nicovideo.jp/watch/sm27042325",
+      "starts": [
+        {
+          "line": 20,
+          "role": "chorus"
+        }
+      ]
+    },
+    "サンダルリープ": {
+      "source": "https://note.com/calkyon/n/n16cc5f2f0ab6",
+      "audioSource": "https://www.youtube.com/watch?v=ogzei__1MxM",
+      "starts": [
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "Lingering Fireworks": {
+      "source": "https://songle.jp/songs/www.nicovideo.jp%2Fwatch%2Fsm26787011",
+      "audioSource": "https://www.nicovideo.jp/watch/sm26787011",
+      "starts": [
+        {
+          "line": 12,
+          "role": "chorus"
+        }
+      ]
+    },
+    "霽れを待つ": {
+      "source": "https://www.ufret.jp/song.php?data=78715",
+      "audioSource": "https://www.youtube.com/watch?v=wvlUWjqGQSA",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 28,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 36,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 42,
+          "role": "chorus",
+          "occurrence": 3
         }
       ]
     }
@@ -6815,6 +7630,272 @@
           "line": 52,
           "role": "chorus",
           "occurrence": 3
+        }
+      ]
+    },
+    "Just the Two of Us": {
+      "source": "https://chordtube.net/videos/LRqKVggwhpk",
+      "audioSource": "https://www.youtube.com/watch?v=LRqKVggwhpk",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "It’s Alright": {
+      "source": "https://music-chord.com/songs/It's_Alright-%E8%97%A4%E4%BA%95%E9%A2%A8/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "“青春病”": {
+      "source": "https://music-chord.com/songs/%E9%9D%92%E6%98%A5%E7%97%85-%E8%97%A4%E4%BA%95%E9%A2%A8/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 35,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 39,
+          "role": "bridge"
+        },
+        {
+          "line": 43,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "風よ": {
+      "source": "https://note.com/littlesuit4431/n/n1cfcba035596",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "bridge"
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "特にない": {
+      "source": "https://ja.chordwiki.org/wiki/%E7%89%B9%E3%81%AB%E3%81%AA%E3%81%84",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "Workin’ Hard": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5802",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 31,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 39,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 45,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "Shape Of You": {
+      "source": "https://ja.chordwiki.org/wiki/Sharp%2Bof%2Byou%2B%E3%80%9C%E8%97%A4%E4%BA%95%E9%A2%A8ver%E3%80%9C",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 40,
+          "role": "bridge"
+        }
+      ]
+    },
+    "Close to you": {
+      "source": "https://www.ufret.jp/song.php?data=174679",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 8,
+          "role": "bridge"
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 17,
+          "role": "bridge"
+        },
+        {
+          "line": 22,
+          "role": "verse",
+          "occurrence": 4
         }
       ]
     }
@@ -9176,6 +10257,538 @@
           "occurrence": 3
         }
       ]
+    },
+    "前前前世 (original ver.)": {
+      "source": "https://chordtube.net/videos/vLGQQbjZc5A",
+      "audioSource": "https://www.youtube.com/watch?v=vLGQQbjZc5A",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 3,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "グランドエスケープ (Movie edit) feat. 三浦透子": {
+      "source": "https://vocal-range.com/archives/19339766.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
+    },
+    "なんでもないや (movie ver.)": {
+      "source": "https://vocal-range.com/archives/17282692.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "bridge"
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "スパークル (movie ver.)": {
+      "source": "https://nana-music.com/sounds/01ee53fa",
+      "audioSource": "https://open.spotify.com/track/6rOxMuxtATULp0vEaNR3RK",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 31,
+          "role": "chorus"
+        }
+      ]
+    },
+    "One man live": {
+      "source": "https://note.com/kachonokogoto/n/n1b8238fcbd79",
+      "starts": [
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "カイコ": {
+      "source": "https://sarofficial.hatenablog.jp/entry/2017/01/22/183959",
+      "audioSource": "https://www.youtube.com/watch?v=iHUnUHA5hek",
+      "starts": [
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 21,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "夢番地": {
+      "source": "https://note.com/hama_kaze_7/n/n98a98278737c",
+      "starts": [
+        {
+          "line": 20,
+          "role": "chorus"
+        },
+        {
+          "line": 53,
+          "role": "chorus"
+        }
+      ]
+    },
+    "へっくしゅん": {
+      "source": "https://ameblo.jp/mr-keyboard88/entry-12736953564.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 21,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 55,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ララバイ": {
+      "source": "https://ja.chordwiki.org/wiki/%E3%83%A9%E3%83%A9%E3%83%90%E3%82%A4",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "最後の歌": {
+      "source": "https://ja.chordwiki.org/wiki/%E6%9C%80%E5%BE%8C%E3%81%AE%E6%AD%8C",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 15,
+          "role": "bridge"
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "俺色スカイ": {
+      "source": "https://ja.chordwiki.org/wiki/%E4%BF%BA%E8%89%B2%E3%82%B9%E3%82%AB%E3%82%A4",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 19,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 37,
+          "role": "bridge"
+        },
+        {
+          "line": 50,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "大丈夫 (Movie edit)": {
+      "source": "https://note.com/kota1986/n/ne52479828878",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 12,
+          "role": "bridge"
+        }
+      ]
+    },
+    "愛にできることはまだあるかい (Movie edit)": {
+      "source": "https://note.com/kota1986/n/ne52479828878",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
+    },
+    "正解 (18FES ver.)": {
+      "source": "https://src-radwimps.s3.ap-northeast-1.amazonaws.com/wp-content/uploads/2024/01/24001432/Seikai_score_original.pdf",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "bridge"
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "正解 (女声三部合唱)": {
+      "source": "https://src-radwimps.s3.ap-northeast-1.amazonaws.com/wp-content/uploads/2024/01/24001412/Seikai_score_female.pdf",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "bridge"
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "正解 (混声三部合唱)": {
+      "source": "https://src-radwimps.s3.ap-northeast-1.amazonaws.com/wp-content/uploads/2024/01/24001420/Seikai_score_mix.pdf",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "bridge"
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "タユタ": {
+      "source": "https://ja.chordwiki.org/wiki/%E3%82%BF%E3%83%A6%E3%82%BF",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 11,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 13,
+          "role": "bridge"
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "グランドエスケープ feat. 三浦透子": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=1324",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
     }
   },
   "sakanaction": {
@@ -9961,6 +11574,790 @@
         {
           "line": 14,
           "role": "chorus"
+        }
+      ]
+    },
+    "三日月サンセット": {
+      "source": "https://www.free-chords.com/song/11176435-mikazuki-sunset-tab-by-sakanaction-%E3%82%B5%E3%82%AB%E3%83%8A%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 13,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "夜の東側": {
+      "source": "https://chordtube.net/videos/sVxqYnclwro",
+      "audioSource": "https://www.youtube.com/watch?v=sVxqYnclwro",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "bridge"
+        },
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "『バッハの旋律を夜に聴いたせいです。』": {
+      "source": "https://songle.jp/songs/www.youtube.com%2Fwatch%3Fv%3DtZbXHt3xPr8",
+      "audioSource": "https://www.youtube.com/watch?v=tZbXHt3xPr8",
+      "starts": [
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "目が明く藍色": {
+      "source": "https://blog.livedoor.jp/spitame/archives/21507809.html",
+      "audioSource": "https://www.youtube.com/watch?v=Xcj-SVs31cQ",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 3,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 7,
+          "role": "bridge"
+        },
+        {
+          "line": 19,
+          "role": "bridge"
+        },
+        {
+          "line": 21,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
+    },
+    "白波トップウォーター": {
+      "source": "https://note.com/humming_bird11/n/n2046aa34fba2",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ショック！": {
+      "source": "https://www.ufret.jp/song.php?data=104639",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 4
+        }
+      ]
+    },
+    "仮面の街": {
+      "source": "https://gakufu.gakki.me/p/index.php?k=&p=N09596",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ボイル": {
+      "source": "https://music.j-total.net/data/011sa/063_sakanaction/012.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 2,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 9,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "アドベンチャー": {
+      "source": "https://lawschoolreport.hatenablog.com/entry/2021/02/20/211710",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ネプトゥーヌス": {
+      "source": "https://music.j-total.net/data/011sa/063_sakanaction/005.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "モノクロトウキョー": {
+      "source": "https://gakufu.gakki.me/m/index.php?k=&p=KS0679",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 23,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 44,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ルーキー": {
+      "source": "https://music.j-total.net/data/011sa/063_sakanaction/002.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "bridge"
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "エンドレス": {
+      "source": "https://vocal-range.com/archives/23560290.html",
+      "audioSource": "https://www.youtube.com/watch?v=HZZk2Mq_yjA",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "フクロウ": {
+      "source": "https://ja.chordwiki.org/wiki/%E3%83%95%E3%82%AF%E3%83%AD%E3%82%A6",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 2,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ワンダーランド": {
+      "source": "https://note.com/kankasui/n/n2d2502801ebb",
+      "starts": [
+        {
+          "line": 0,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 1,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ナイロンの糸": {
+      "source": "https://vocal-range.com/archives/18470464.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 1
+        }
+      ]
+    },
+    "僕と花": {
+      "source": "https://music.j-total.net/data/011sa/063_sakanaction/004.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 3
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 4
+        }
+      ]
+    },
+    "モス": {
+      "source": "https://blog.livedoor.jp/spitame/archives/37912337.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "セントレイ": {
+      "source": "https://gakufu.gakki.me/m/index.php?k=&p=KS0674",
+      "audioSource": "https://chordtube.net/videos/7Maq09mKVnQ",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 2,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "セントレイ (シンシロ ver.)": {
+      "source": "https://blog.livedoor.jp/spitame/archives/12640571.html",
+      "audioSource": "https://www.youtube.com/watch?v=uJE8AQopM5Q",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 2,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "アルデバラン": {
+      "source": "https://music.j-total.net/data/011sa/063_sakanaction/009.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "シーラカンスと僕": {
+      "source": "https://ja.chordwiki.org/wiki/%E3%82%B7%E3%83%BC%E3%83%A9%E3%82%AB%E3%83%B3%E3%82%B9%E3%81%A8%E5%83%95",
+      "audioSource": "https://www.youtube.com/watch?v=DNmz6OkQ-SY",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "新しい世界": {
+      "source": "https://www.ufret.jp/song.php?data=70345",
+      "starts": [
+        {
+          "line": 1,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "フレンドリー": {
+      "source": "https://note.com/tetetetetetan/n/n26ff47fef58b",
+      "audioSource": "https://www.youtube.com/watch?v=cu90DDBqdgQ",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 3
         }
       ]
     }
@@ -13318,6 +15715,657 @@
         },
         {
           "line": 15,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "エンディング": {
+      "source": "https://er-music.jp/analysis/2928/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "bridge"
+        },
+        {
+          "line": 39,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "003": {
+      "source": "https://saluteproject.com/2018/06/20/post-791/",
+      "starts": [
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "KNOCK": {
+      "source": "https://www.ufret.jp/song.php?data=16995",
+      "audioSource": "https://www.youtube.com/watch?v=Wb8hVKmqLIo",
+      "starts": [
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "tender": {
+      "source": "https://songle.jp/songs/www.youtube.com%2Fwatch%3Fv%3DADbHaraCb_w",
+      "audioSource": "https://www.youtube.com/watch?v=ADbHaraCb_w",
+      "starts": [
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "あとのうた": {
+      "source": "https://music.j-total.net/data/026ha/062_back_number/025.html",
+      "audioSource": "https://www.youtube.com/watch?v=gTdDw_vqE3o",
+      "starts": [
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 27,
+          "role": "chorus"
+        }
+      ]
+    },
+    "Liar": {
+      "source": "https://songle.jp/songs/www.youtube.com%2Fwatch%3Fv%3DpD-SWTxd6Co",
+      "audioSource": "https://www.youtube.com/watch?v=pD-SWTxd6Co",
+      "starts": [
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "monaural fantasy": {
+      "source": "https://wear-music.com/backnumber-monauralfantasy/",
+      "audioSource": "https://www.youtube.com/watch?v=CgpVsCWpR8M",
+      "starts": [
+        {
+          "line": 5,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ARTIST": {
+      "source": "https://wear-music.com/backnumber-artist/",
+      "starts": [
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "聖者の行進": {
+      "source": "https://vocal-range.com/archives/post-16528.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "bridge"
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "MOTTO": {
+      "source": "https://music.j-total.net/data/026ha/062_back_number/047.html",
+      "audioSource": "https://www.youtube.com/watch?v=aYmpJYGxL8w",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "stay with me": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5751",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "リッツパーティー": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5810",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "君の代わり": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5076",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "bridge"
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "いつか忘れてしまっても": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5077",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "bridge"
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "魔女と僕": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5818",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "bridge"
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ゆめなのであれば": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5868",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "bridge"
+        },
+        {
+          "line": 42,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "こわいはなし": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5835",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 5,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "bridge"
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "平日のブルース": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5858",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 20,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 32,
+          "role": "bridge"
+        },
+        {
+          "line": 36,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ロンリネス": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5921",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "反省線急行自宅行き": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5888",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "Life": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5919",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "then": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5879",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "Jaguar": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5945",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
           "role": "chorus",
           "occurrence": 2
         }
@@ -17510,6 +20558,74 @@
           "occurrence": 4
         }
       ]
+    },
+    "WanteD! WanteD!": {
+      "source": "https://music-chord.com/songs/WanteD_WanteD-Mrs._GREEN_APPLE/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 43,
+          "role": "bridge"
+        },
+        {
+          "line": 47,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "Coffee": {
+      "source": "https://music-chord.com/songs/Coffee-Mrs.%20GREEN%20APPLE/",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "bridge"
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
     }
   },
   "aimyon": {
@@ -19377,6 +22493,1294 @@
           "line": 28,
           "role": "chorus",
           "occurrence": 2
+        }
+      ]
+    },
+    "夢追いベンガル": {
+      "source": "https://music-is-the-best.com/?p=4180",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 12,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 26,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "bridge"
+        },
+        {
+          "line": 38,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "君がいない夜を越えられやしない": {
+      "source": "https://note.com/tv_bros/n/n19c7bc583f63",
+      "audioSource": "https://www.youtube.com/watch?v=b2-GyvwzDcc",
+      "starts": [
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "あのね": {
+      "source": "https://vocal-range.com/archives/post-11927.html",
+      "audioSource": "https://www.youtube.com/watch?v=3iyk6Cs9L0I",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 22,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 30,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 34,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 38,
+          "role": "bridge"
+        },
+        {
+          "line": 44,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "どうせ死ぬなら": {
+      "source": "https://www.aimyong.net/feature/rhythm64",
+      "starts": [
+        {
+          "line": 0,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 2,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 3
+        },
+        {
+          "line": 37,
+          "role": "chorus",
+          "occurrence": 4
+        }
+      ]
+    },
+    "恋をしたから": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4880",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "bridge"
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "あした世界が終わるとしても": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4881",
+      "starts": [
+        {
+          "line": 3,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 21,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 35,
+          "role": "bridge"
+        },
+        {
+          "line": 41,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "青春と青春と青春": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4849",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 15,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "bridge"
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ジェニファー": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4848",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "die die die": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=7225",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 29,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 35,
+          "role": "bridge"
+        },
+        {
+          "line": 40,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ねむい": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=7239",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 14,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "鯉": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4854",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 23,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 35,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ポプリの葉": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4864",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "bridge"
+        },
+        {
+          "line": 32,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "いつまでも": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4861",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "強くなっちゃったんだ、ブルー": {
+      "source": "https://music.j-total.net/data/001a/118_aimyong/077.html",
+      "audioSource": "https://www.youtube.com/watch?v=xCWyZ9vXV2E",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "偽者": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=7201",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "炎曜日": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=7209",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ひかりもの": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4852",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 21,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "分かってくれよ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5457",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ペルソナの記憶": {
+      "source": "https://music.j-total.net/data/001a/118_aimyong/078.html",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "bridge"
+        },
+        {
+          "line": 33,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "from 四階の角部屋": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4878",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 26,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "ナウなヤングにバカウケするのは当たり前だのクラッ歌": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4859",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 18,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 41,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "19歳になりたくない": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5453",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 13,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "わかってない": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5460",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 18,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 36,
+          "role": "bridge"
+        },
+        {
+          "line": 43,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "MIO": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4866",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "強がりました": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4876",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 22,
+          "role": "bridge"
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "彼氏有無": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5801",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 31,
+          "role": "bridge"
+        },
+        {
+          "line": 37,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "シガレット": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4870",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "bridge"
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "テレパしい": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4879",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 7,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "verse",
+          "occurrence": 3
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "おっぱい": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5463",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 28,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 32,
+          "role": "bridge"
+        },
+        {
+          "line": 36,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "お互い様やん": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5462",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 17,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "神秘の領域へ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5470",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 6,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 27,
+          "role": "bridge"
+        },
+        {
+          "line": 31,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "ら、のはなし": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=2410",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 12,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 16,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 19,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 23,
+          "role": "bridge"
+        },
+        {
+          "line": 27,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "チカ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4869",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 15,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 25,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "いいことしましょ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5458",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 9,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 11,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 2
+        }
+      ]
+    },
+    "皐月": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=5469",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 16,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 24,
+          "role": "chorus",
+          "occurrence": 3
+        }
+      ]
+    },
+    "マシマロ": {
+      "source": "https://www.chord-rinne.jp/scode.php?id=4862",
+      "starts": [
+        {
+          "line": 0,
+          "role": "verse",
+          "occurrence": 1
+        },
+        {
+          "line": 4,
+          "role": "preChorus",
+          "occurrence": 1
+        },
+        {
+          "line": 8,
+          "role": "chorus",
+          "occurrence": 1
+        },
+        {
+          "line": 10,
+          "role": "verse",
+          "occurrence": 2
+        },
+        {
+          "line": 14,
+          "role": "preChorus",
+          "occurrence": 2
+        },
+        {
+          "line": 18,
+          "role": "chorus",
+          "occurrence": 2
+        },
+        {
+          "line": 20,
+          "role": "bridge"
+        },
+        {
+          "line": 22,
+          "role": "chorus",
+          "occurrence": 3
         }
       ]
     }
