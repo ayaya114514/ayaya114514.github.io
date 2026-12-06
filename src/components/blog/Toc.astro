@@ -9,10 +9,17 @@ interface Props {
   /** 目录栏顶部显示的标题文字 */
   title?: string
   showTitle?: boolean
+  mathLabels?: Record<string, string>
   class?: string
 }
 
-const { headings, title = '本页目录', showTitle = true, class: className } = Astro.props
+const {
+  headings,
+  title = '本页目录',
+  showTitle = true,
+  mathLabels = {},
+  class: className
+} = Astro.props
 
 // 把扁平的 [h2, h3, h3, h2, …] 组装成嵌套树：每个 h3 挂到它前面那个 h2 下面。
 const tocTree = generateToc(headings)
@@ -20,6 +27,7 @@ const tocTree = generateToc(headings)
 // rehypeAutolinkHeadings 会给每个标题追加一个 `#` 锚点链接，个别情况下标题纯文本
 // 会因此带上尾随的 `#`，这里防御性地去掉（与 astro-pure 内部 TOCHeading 的处理一致）。
 const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : text)
+const mathLabel = (slug: string) => (Object.hasOwn(mathLabels, slug) ? mathLabels[slug] : undefined)
 ---
 
 {
@@ -35,7 +43,7 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
               data-toc-anchor={h.slug}
               class='toc-link block py-1 pe-2 ps-3 text-muted-foreground'
             >
-              {cleanText(h.text)}
+              {mathLabel(h.slug) ? <Fragment set:html={mathLabel(h.slug)} /> : cleanText(h.text)}
             </a>
             {h.subheadings.length > 0 && (
               <ul class='flex flex-col'>
@@ -46,7 +54,11 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
                       data-toc-anchor={sub.slug}
                       class='toc-link block py-1 pe-2 ps-7 text-xs text-muted-foreground'
                     >
-                      {cleanText(sub.text)}
+                      {mathLabel(sub.slug) ? (
+                        <Fragment set:html={mathLabel(sub.slug)} />
+                      ) : (
+                        cleanText(sub.text)
+                      )}
                     </a>
                   </li>
                 ))}
@@ -155,6 +167,10 @@ const cleanText = (text: string) => (text.endsWith('#') ? text.slice(0, -1) : te
 </script>
 
 <style>
+  toc-nav :global(.katex) {
+    font-size: 1em;
+  }
+
   toc-nav .toc-link {
     border-radius: 0.75rem;
     line-height: 1.4;

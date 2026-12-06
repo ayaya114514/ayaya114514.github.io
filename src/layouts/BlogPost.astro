@@ -52,6 +52,7 @@ const navigationId = `${id}/`
 // 标题不足 2 个的笔记（如 00-prelude、纯无标题的笔记）则不渲染目录。
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
 const hasToc = tocHeadings.length > 1
+const mathLabels = remarkPluginFrontmatter.tocMathLabels as Record<string, string> | undefined
 
 const socialImage = heroImage
   ? typeof heroImage.src === 'string'
@@ -74,7 +75,7 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
 
   <BlogDirectory {posts} currentId={id} {currentGroup} slot='sidebar' />
 
-  {hasToc && <BlogToc headings={tocHeadings} slot='toc' />}
+  {hasToc && <BlogToc headings={tocHeadings} {mathLabels} slot='toc' />}
 
   <div
     slot='header'
@@ -89,6 +90,7 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
         <summary class='cursor-pointer px-4 py-2.5 text-sm font-medium'>本页目录</summary>
         <BlogToc
           headings={tocHeadings}
+          {mathLabels}
           showTitle={false}
           class='max-h-[50vh] overflow-y-auto px-4 pb-3'
         />

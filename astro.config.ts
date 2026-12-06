@@ -7,6 +7,7 @@ import remarkMath from 'remark-math'
 import { getLegacySongRedirects } from './src/data/lyrics.ts'
 // Local integrations
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
+import rehypeTocMath from './src/plugins/rehype-toc-math.ts'
 // Shiki
 import {
   addCollapse,
@@ -53,6 +54,7 @@ export default defineConfig({
       rehypePlugins: [
         [rehypeKatex, {}],
         rehypeHeadingIds,
+        rehypeTocMath,
         [
           rehypeAutolinkHeadings,
           {
