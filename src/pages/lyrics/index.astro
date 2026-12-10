@@ -1,15 +1,12 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
-import ArtistNav from '@/components/lyrics/ArtistNav.astro'
 
 import { getArtistSongs, lyricArtists } from '../../data/lyrics'
 ---
 
 <PageLayout title='歌词' description='按艺人和专辑整理的歌词索引。'>
-  <ArtistNav slot='sidebar' artists={lyricArtists} />
-
   <section class='not-prose'>
-    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'>
+    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'>
       {
         lyricArtists.map((artist) => (
           <a href={`/lyrics/${artist.slug}/`} class='interactive-card p-5' data-astro-prefetch>

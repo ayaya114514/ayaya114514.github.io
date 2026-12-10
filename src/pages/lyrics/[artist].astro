@@ -1,6 +1,5 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
-import ArtistNav from '@/components/lyrics/ArtistNav.astro'
 
 import { getArtist, getSongHref, lyricArtists } from '../../data/lyrics'
 
@@ -14,9 +13,11 @@ if (!artist) throw new Error(`Unknown lyric artist: ${Astro.params.artist}`)
 const hasLyrics = (song: string) => Boolean(artist.details[song]?.lines.length)
 ---
 
-<PageLayout title={artist.name} description={`按专辑和单曲浏览 ${artist.name} 的歌曲。`}>
-  <ArtistNav slot='sidebar' artists={lyricArtists} currentSlug={artist.slug} />
-
+<PageLayout
+  title={artist.name}
+  description={`按专辑和单曲浏览 ${artist.name} 的歌曲。`}
+  parentLink={{ href: '/lyrics/', label: '全部艺人' }}
+>
   <div class='not-prose'>
     <div class='catalog'>
       <section class='catalog-section' aria-labelledby='albums-heading'>

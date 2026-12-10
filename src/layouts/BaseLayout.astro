@@ -1,7 +1,6 @@
 ---
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
-import SectionSidebar from '@/components/SectionSidebar.astro'
 import SiteDock from '@/components/SiteDock.astro'
 import config from '@/site-config'
 
@@ -13,19 +12,13 @@ import '@/assets/styles/app.css'
 interface Props {
   meta: SiteMeta & { modifiedDate?: string }
   highlightColor?: string
-  showSidebar?: boolean
-  hasSubNav?: boolean
 }
 
 const {
   meta: { articleDate, description = config.description, modifiedDate, ogImage, title },
   highlightColor,
-  showSidebar = true,
-  hasSubNav: hasSubNavProp,
   ...props
 } = Astro.props
-const hasSubNav = hasSubNavProp ?? Astro.slots.has('nav-sub')
-const showDesktopSidebar = showSidebar && hasSubNav
 ---
 
 <html lang={config.locale.lang}>
@@ -50,19 +43,9 @@ const showDesktopSidebar = showSidebar && hasSubNav
   </head>
 
   <body class='flex justify-center bg-background text-foreground site-bg' {...props}>
-    <div id='main-container' class='w-full min-h-[100dvh] flex flex-col'>
+    <div id='main-container' class='w-full min-w-0 max-w-[80rem] min-h-[100dvh]'>
       <SiteDock />
-      <div class='flex flex-1 min-h-0'>
-        {/* 桌面侧栏只在当前页面提供板块目录时显示。 */}
-        <SectionSidebar showDesktop={showDesktopSidebar} {hasSubNav}>
-          {hasSubNav && <slot name='nav-sub' slot='nav-sub' />}
-        </SectionSidebar>
-        <div class='flex-1 min-w-0 flex flex-col justify-between'>
-          <div class='flex-1 w-full'>
-            <slot />
-          </div>
-        </div>
-      </div>
+      <slot />
     </div>
 
     {/* Set highlight color */}
@@ -103,7 +86,7 @@ const showDesktopSidebar = showSidebar && hasSubNav
       }
       @media (min-width: 1024px) {
         :global(html) {
-          --page-gutter: clamp(1.5rem, 2.2vw, 2.75rem);
+          --page-gutter: 2.5rem;
           --page-top: calc(1.75rem + env(safe-area-inset-top, 0px));
           --dock-height: 4.25rem;
           --dock-bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));

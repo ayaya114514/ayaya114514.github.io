@@ -29,7 +29,7 @@ const recentNotes = blogGroups
           全部笔记 <span aria-hidden='true'>→</span>
         </a>
       </div>
-      <ul role='list' class='grid gap-1 xl:grid-cols-2'>
+      <ul role='list' class='grid gap-1'>
         {recentNotes.map(({ group, post }) => {
           const date = (post.data.updatedDate ?? post.data.publishDate).toISOString().slice(0, 10)
 

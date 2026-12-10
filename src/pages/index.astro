@@ -22,10 +22,10 @@ if (!images[imagePath])
   )
 ---
 
-<PageLayout meta={{ description: config.description, title: '首页' }} showSidebar={false}>
+<PageLayout meta={{ description: config.description, title: '首页' }}>
   <main class='flex w-full flex-col items-center'>
     {/* Hero */}
-    <section class='animate mb-5 flex flex-col items-center gap-y-7' id='content-header'>
+    <section class='animate mb-5 flex max-w-full flex-col items-center gap-y-7' id='content-header'>
       <Image
         src={images[imagePath]()}
         alt={config.logo.alt || 'Profile'}
@@ -37,7 +37,7 @@ if (!images[imagePath])
       <div class='flex w-full flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-medium'>{config.author}</h1>
         <div
-          class='grid w-full max-w-lg grid-cols-4 gap-x-2 text-xs sm:flex sm:w-auto sm:gap-x-7 sm:text-base'
+          class='home-social-links grid w-full max-w-lg grid-cols-4 gap-x-2 gap-y-2 text-xs sm:flex sm:w-auto sm:gap-x-7 sm:text-base'
         >
           <Label
             title='GitHub'
@@ -142,53 +142,51 @@ if (!images[imagePath])
       </div>
     </section>
 
-    <div id='content' class='home-sections animate w-full'>
-      <div class='home-feature'>
-        <div class='home-profile'>
-          <Section title='联络先'>
-            <div
-              class='card-surface inline-flex w-fit max-w-full items-center gap-x-2 rounded-xl px-3 py-2 text-sm text-foreground select-all'
-            >
-              <Icon name='email' class='size-4 shrink-0 text-muted-foreground' />
-              <span class='min-w-0 break-words'>anyangyang2022_at_gmail.com</span>
-            </div>
-          </Section>
-          <IpPureCard />
+    <div id='content' class='home-sections animate w-full max-w-5xl md:w-11/12 xl:w-full'>
+      <Section title='联络先'>
+        <div
+          class='card-surface inline-flex w-fit max-w-full items-center gap-x-2 rounded-xl px-3 py-2 text-sm text-foreground select-all'
+        >
+          <Icon name='email' class='size-4 shrink-0 text-muted-foreground' />
+          <span class='min-w-0 break-words'>anyangyang2022_at_gmail.com</span>
         </div>
+      </Section>
 
-        <figure class='desk-feature m-0'>
-          <img
-            class='desk-photo'
-            src='/images/desksetup/thumbs/setup4.webp'
-            alt='夜间桌搭实拍，显示器和两台笔记本电脑围着键盘，暖光照亮桌面'
-            width='1200'
-            height='1600'
-            loading='lazy'
-            decoding='async'
-          />
-          <figcaption class='desk-caption text-on-wallpaper'>
-            <div class='min-w-0'>
-              <p class='text-xs text-muted-foreground'>
-                <time datetime='2025-11-30'>2025-11-30</time> · 桌搭实拍
-              </p>
-              <p class='mt-1 text-sm font-medium leading-6 text-foreground sm:text-base'>
-                回忆了许多过去、似乎理清了目前处境。
-              </p>
-            </div>
-            <a
-              href='/desksetup/#timeline'
-              class='shrink-0 text-sm text-primary hover:underline'
-              data-astro-prefetch='false'
-            >
-              桌搭时间线 <span aria-hidden='true'>→</span>
-            </a>
-          </figcaption>
-        </figure>
-      </div>
+      <IpPureCard />
+
+      <figure class='m-0'>
+        <img
+          class='desk-photo'
+          src='/images/desksetup/thumbs/setup4.webp'
+          alt='夜间桌搭实拍，显示器和两台笔记本电脑围着键盘，暖光照亮桌面'
+          width='1200'
+          height='1600'
+          loading='lazy'
+          decoding='async'
+        />
+        <figcaption class='desk-caption text-on-wallpaper'>
+          <div class='min-w-0'>
+            <p class='text-xs text-muted-foreground'>
+              <time datetime='2025-11-30'>2025-11-30</time> · 桌搭实拍
+            </p>
+            <p class='mt-1 text-sm font-medium leading-6 text-foreground sm:text-base'>
+              回忆了许多过去、似乎理清了目前处境。
+            </p>
+          </div>
+          <a
+            href='/desksetup/#timeline'
+            class='shrink-0 text-sm text-primary hover:underline'
+            data-astro-prefetch='false'
+          >
+            桌搭时间线 <span aria-hidden='true'>→</span>
+          </a>
+        </figcaption>
+      </figure>
+
       <div id='home-notes' class='home-overview'>
         <section aria-labelledby='home-tools-heading'>
           <h2 id='home-tools-heading' class='mb-4 text-2xl font-semibold sm:text-[1.7rem]'>网站</h2>
-          <div class='home-tool-grid grid grid-cols-2 gap-3'>
+          <div class='home-tool-grid grid max-w-lg grid-cols-2 gap-3'>
             <ToolCard tool={ayayaJp} />
             <ToolCard tool={ayayaJpInput} />
           </div>
@@ -201,14 +199,18 @@ if (!images[imagePath])
 </PageLayout>
 
 <style>
+  @media (max-width: 399px) {
+    .home-social-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .home-sections {
     --home-divider: hsl(var(--foreground) / 0.18);
     --home-section-half-gap: clamp(1.125rem, 3vw, 1.5rem);
   }
 
   .home-sections,
-  .home-feature,
-  .home-profile,
   .home-overview {
     display: grid;
     gap: var(--home-section-half-gap);
@@ -217,8 +219,6 @@ if (!images[imagePath])
 
   .home-sections,
   .home-sections > :global(* + *),
-  .home-feature > * + *,
-  .home-profile > :global(section + section),
   .home-overview > :global(section + section) {
     padding-block-start: var(--home-section-half-gap);
     border-block-start: 1px solid var(--home-divider);
@@ -255,7 +255,6 @@ if (!images[imagePath])
 
   .home-tool-grid {
     container: home-tools / inline-size;
-    max-inline-size: 32rem;
   }
 
   @media (min-width: 860px) {
@@ -279,37 +278,6 @@ if (!images[imagePath])
       background: var(--home-divider);
       pointer-events: none;
       content: '';
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .home-feature {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: clamp(1.5rem, 3vw, 3.5rem);
-      align-items: start;
-    }
-
-    .home-profile > :global(section) {
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .home-profile > :global(section > div:first-child) {
-      width: auto;
-    }
-
-    .home-feature > .desk-feature {
-      padding-block-start: 0;
-      border-block-start: 0;
-    }
-
-    .desk-photo {
-      height: clamp(17rem, 22vw, 28rem);
-      aspect-ratio: auto;
-    }
-
-    .home-overview {
-      grid-template-columns: minmax(20rem, 0.8fr) minmax(0, 1.2fr);
     }
   }
 </style>

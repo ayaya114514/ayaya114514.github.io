@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content'
 
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import PageLayout from '@/layouts/CommonPage.astro'
-import BlogGroupNav from '@/components/blog/GroupNav.astro'
 import { blogGroups, getBlogGroupKey } from '@/utils/blog-navigation'
 
 export const prerender = true
@@ -14,10 +13,8 @@ const posts = (await getBlogCollection()).filter(
 ---
 
 <PageLayout title='笔记' description='按主题浏览学习笔记、论文速读与其他技术记录。'>
-  <BlogGroupNav slot='sidebar' />
-
   <section class='not-prose'>
-    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
+    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
       {
         blogGroups.map((group) => {
           const groupPosts = posts.filter((post) => getBlogGroupKey(post.id) === group.slug)

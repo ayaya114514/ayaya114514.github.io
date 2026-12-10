@@ -30,10 +30,6 @@
 #content {
   animation-delay: 100ms;
 }
-#sidebar {
-  animation-delay: 150ms;
-}
-
 /* [Katex] */
 span.katex-display {
   overflow-y: scroll;

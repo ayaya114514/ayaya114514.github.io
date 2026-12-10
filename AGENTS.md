@@ -7,10 +7,10 @@
 
 博客文章按 `src/content/blog/<group>/<slug>.md` 组织，**`id` 的第一段**
 （`machine-learning` / `paper-digest` / `miscellaneous` …）被当作"子板块"，
-有两处依赖它，改一处要同时想另一处：
+目录和翻页都依赖它：
 
-- 左侧目录：`src/components/blog/Directory.astro` 按它分组，组名映射在
-  `groupNameMap`、显示顺序在 `groupOrder`，新增分组要同步加。
+- 板块目录：`src/utils/blog-navigation.ts` 的 `blogGroups` 定义分组、显示名和顺序，
+  驱动笔记总览、`/blog/<group>/` 目录和详情页的返回链接。新增分组要同步加。
 - 底部上一篇/下一篇：`src/layouts/BlogPost.astro` 把 `posts` 过滤到当前
   子板块再传给 `ArticleBottom`，**翻页不跨板块**（边界处那侧直接不渲染按钮）。
 
@@ -19,7 +19,7 @@
 `astro-pure` 默认给的 `posts` 是按日期倒序的。对带数字前缀的笔记
 （`00-prelude` / `01-linear-regression`）会让"序号大的"排在前面，
 底部 prev/next 就反了。`BlogPost.astro` 已经统一改成 `id` 升序，
-与左侧目录一致。新增章节请用 `NN-xxx` 的命名习惯保持可排序。
+与板块目录一致。新增章节请用 `NN-xxx` 的命名习惯保持可排序。
 
 ## `ArticleBottom` 来自 `node_modules/astro-pure`，不要去改 lib
 

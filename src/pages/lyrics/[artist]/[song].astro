@@ -1,6 +1,5 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
-import ArtistNav from '@/components/lyrics/ArtistNav.astro'
 
 import {
   getArtistLyricSongs,
@@ -101,9 +100,11 @@ const stanzas = groupStanzas(lines, getLyricSections(artistSlug, songTitle))
 const pageTitle = `${songTitle}（${titleTranslation}）`
 ---
 
-<PageLayout title={pageTitle} description={`${artist.name}《${pageTitle}》的日语与中文歌词。`}>
-  <ArtistNav slot='sidebar' artists={lyricArtists} currentSlug={artist.slug} />
-
+<PageLayout
+  title={pageTitle}
+  description={`${artist.name}《${pageTitle}》的日语与中文歌词。`}
+  parentLink={{ href: `/lyrics/${artist.slug}/`, label: artist.name }}
+>
   {
     sourceNote && (
       <p class='lyric-source-note'>
@@ -153,6 +154,7 @@ const pageTitle = `${songTitle}（${titleTranslation}）`
   .lyric-sheet {
     --lyric-divider: hsl(var(--foreground) / 0.18);
     width: 100%;
+    max-width: 72rem;
     margin: 0;
   }
 
